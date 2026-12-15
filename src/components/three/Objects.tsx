@@ -6,10 +6,10 @@ import { useTokens } from "./Studio";
 /* Smooth, clay-like objects built in code. All are about 2 to 3 units wide and centered. */
 
 const CLAY = ["mist", "violet", "blue", "teal", "ink"] as const;
-type Clay = (typeof CLAY)[number];
+export type Clay = (typeof CLAY)[number];
 type Triple = [x: number, y: number, z: number];
 
-const useClay = () => useTokens("clay", CLAY);
+export const useClay = () => useTokens("clay", CLAY);
 
 function Material({ color }: { color: Clay }) {
   return <meshStandardMaterial color={useClay()[color]} roughness={0.45} />;
@@ -17,7 +17,7 @@ function Material({ color }: { color: Clay }) {
 
 type BlockProps = { size: Triple; at?: Triple; turn?: Triple; color: Clay; radius?: number };
 
-function Block({ size, at, turn, color, radius = 0.06 }: BlockProps) {
+export function Block({ size, at, turn, color, radius = 0.06 }: BlockProps) {
   const limit = Math.min(...size) / 2 - 0.001;
   return (
     <RoundedBox args={size} radius={Math.min(radius, limit)} smoothness={6} position={at} rotation={turn} castShadow receiveShadow>
@@ -37,7 +37,7 @@ function Ball({ radius, at, color }: { radius: number; at: Triple; color: Clay }
 
 type StickProps = { length: number; radius: number; at: Triple; angle: number; color: Clay };
 
-function Stick({ length, radius, at, angle, color }: StickProps) {
+export function Stick({ length, radius, at, angle, color }: StickProps) {
   return (
     <mesh position={at} rotation={[0, 0, angle]} castShadow receiveShadow>
       <capsuleGeometry args={[radius, length, 12, 24]} />
@@ -71,46 +71,8 @@ const CURSOR = polygon([
   [0.75, -0.68],
 ]);
 
-function wander(cursor: Group, time: number) {
-  cursor.position.set(Math.sin(time * 1.3) * 0.1, Math.sin(time * 2.6) * 0.05, 0);
-}
-
-/** A browser window with a cursor over it. */
-export function BrowserWindow() {
-  return (
-    <group>
-      <Block size={[2.7, 1.95, 0.22]} color="mist" radius={0.1} />
-      <Block size={[2.7, 0.4, 0.28]} at={[0, 0.78, 0.07]} color="violet" radius={0.1} />
-      {(["mist", "teal", "blue"] as const).map((color, i) => (
-        <Ball key={color} radius={0.075} at={[-1.1 + i * 0.22, 0.78, 0.23]} color={color} />
-      ))}
-      <Block size={[1.05, 1.05, 0.16]} at={[-0.65, -0.12, 0.15]} color="blue" />
-      <Ball radius={0.24} at={[-0.65, -0.12, 0.2]} color="teal" />
-      <Block size={[0.95, 0.16, 0.12]} at={[0.62, 0.28, 0.15]} color="ink" />
-      <Block size={[0.95, 0.16, 0.12]} at={[0.62, 0, 0.15]} color="ink" />
-      <Block size={[0.55, 0.26, 0.16]} at={[0.42, -0.44, 0.15]} color="violet" radius={0.08} />
-      <Moving pose={wander}>
-        <group position={[0.75, -0.35, 0.5]} rotation={[0, 0, 0.1]}>
-          <Extruded shape={CURSOR} depth={0.14} color="teal" />
-        </group>
-      </Moving>
-    </group>
-  );
-}
-
-/** A keyboard key with code brackets on it. */
-export function CodeKey() {
-  return (
-    <group>
-      <Block size={[2.5, 2.5, 0.75]} color="blue" radius={0.34} />
-      <Block size={[2.1, 2.1, 0.2]} at={[0, 0, 0.42]} color="ink" radius={0.098} />
-      <Stick length={0.46} radius={0.1} at={[-0.58, 0.17, 0.58]} angle={-0.85} color="mist" />
-      <Stick length={0.46} radius={0.1} at={[-0.58, -0.17, 0.58]} angle={0.85} color="mist" />
-      <Stick length={0.85} radius={0.1} at={[0, 0, 0.6]} angle={-0.28} color="violet" />
-      <Stick length={0.46} radius={0.1} at={[0.58, 0.17, 0.58]} angle={0.85} color="mist" />
-      <Stick length={0.46} radius={0.1} at={[0.58, -0.17, 0.58]} angle={-0.85} color="mist" />
-    </group>
-  );
+export function Cursor({ color }: { color: Clay }) {
+  return <Extruded shape={CURSOR} depth={0.14} color={color} />;
 }
 
 /** A smooth outline through [radius, height] points, for spinning into a solid. */

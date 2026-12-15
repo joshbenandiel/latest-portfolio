@@ -68,7 +68,7 @@ Two short paragraphs, 120 words at most. The text is in `ABOUT` in `src/constant
 
 One or two sentences for each step, in `PROCESS` in `src/constants/text.ts`.
 
-- Design: TODO
+- Design: done
 - Build: done
 - Launch: done
 

@@ -22,7 +22,7 @@
 | Header | Logo and name, links to Projects, About and Contact, resume | Stays at the top |
 | Introduction | Large greeting with your name, animated character, one-sentence statement, availability, contact button | The greeting splits apart, the character looks from side to side, and the floating shapes glide apart |
 | Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
-| How I work | Design, Build, Launch | A pinned 3D object changes with each step and turns as you scroll (from 768px) |
+| How I work | Design, Build, Launch | One 3D app screen changes as you scroll: a design being arranged, then lines of code, then the finished website and phone app (from 768px) |
 | About | Statement, skills, recent experience | Words brighten as you read |
 | Contact | Message, email, GitHub, LinkedIn, and a two-tap form (kind of work, web or mobile) that writes a message the visitor can edit. Also closes every other page. | The panel grows into place |
 
@@ -102,7 +102,7 @@ Both fonts are open source and served from our own site. Body text is at most 60
 ## 3D objects
 
 - Everything is built in code, with smooth shapes, soft light and no outlines. The edges are lit in teal and violet.
-- From 768px, the objects are live 3D. They sway, and each has one moving part: the envelope seal, cursor and rocket flame.
+- From 768px, the objects are live 3D. They sway, and the envelope has a moving seal. The app screen in "How I work" is built from eight blocks that fly between their places in the design, the code and the finished app (`src/components/three/ScreenStory.tsx`).
 - Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
 
 ## Generated images

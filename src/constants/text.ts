@@ -48,7 +48,7 @@ export const PROCESS = {
   title: "How I work",
   design: {
     title: "Design",
-    body: "[How you turn a problem into a plan: research, sketches, prototypes. One or two sentences.]",
+    body: "I start from your Figma design and follow its layout, colors, type and spacing.",
   },
   build: {
     title: "Build",
