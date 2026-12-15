@@ -45,70 +45,44 @@ The illustration was supplied on 15 December 2026. Fill in its source and licens
 
 ## Featured projects
 
-Choose two or three. Good candidates meet at least two of these:
+The projects show the stack. They describe the kind of product and do not name the client. The exception is Sovrun, named by request on 16 December 2026. The text is in `src/content/projects.ts`.
 
-- Real people used it.
-- You made a difficult decision and can explain it.
-- It resembles the work you want to be hired for.
-
-Copy this block for each project.
-
-### Project 1: TODO
-
-| Field | Value |
+| Project | Based on |
 | --- | --- |
-| One-line summary | TODO |
-| Type | TODO (client, employer, school or personal) |
-| Your role | TODO (worked alone, or which part was yours) |
-| Dates | TODO |
-| Technology | TODO |
-| Live link | TODO |
-| Source link | TODO |
-| Screenshots | TODO |
-| Permission to show it | TODO (required for client or employer work) |
+| Online drinks store | Online store work from the resume notes |
+| Live social app | Voice and video room work from the resume notes |
+| Betting games | RNG Race, Interactive Tennis and Live Horse Racing, made at Sovrun, plus marketing websites |
+| Property listings | Property website and app work from the resume notes |
 
-1. **Problem.** Who had it, and what was it costing them? TODO
-2. **Constraints.** Time, budget, existing systems, team size. TODO
-3. **Key decision.** What did you choose, what did you reject, and why? TODO
-4. **Result.** What changed? Include a number if you have a real one. TODO
-5. **Looking back.** What would you do differently? TODO
+The pictures are illustrations with invented screens, and each project page says so. Their source is `docs/art/covers.html`. Use real screenshots only with permission.
 
-Questions 3 and 5 matter most. They show judgment, and most portfolios leave them out.
-
-### Project 2: TODO
-
-Copy the block above.
-
+Optional, and useful to clients: one true result per project, with a number if there is one.
 ## About
 
-Two short paragraphs, 120 words at most.
+Two short paragraphs, 120 words at most. The text is in `ABOUT` in `src/constants/text.ts`.
 
-1. What you do now and how you got here: TODO
+1. What you do now: done. How you got here: TODO
 2. How you like to work, plus one personal detail: TODO
 
 ## How I work
 
-One or two sentences for each step.
+One or two sentences for each step, in `PROCESS` in `src/constants/text.ts`.
 
 - Design: TODO
-- Build: TODO
-- Launch: TODO
+- Build: done
+- Launch: done
 
 ## Skills
 
-List only what you would be comfortable being interviewed on.
-
-| Group | Skills |
-| --- | --- |
-| Use regularly | TODO |
-| Have worked with | TODO |
+List only what you would be comfortable being interviewed on. The list is in `ABOUT.skills`. It was sorted from the resume notes: tools used in current roles are under "Use regularly". TODO: confirm the sorting.
 
 ## Experience and education
 
-| Dates | Role or course | Organisation | One thing you achieved |
-| --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO |
+The text is in `ABOUT.experience`. Dates and titles come from LinkedIn (15 December 2026), and the two must match.
 
+- TODO: what the Sovrun marketing websites were for, with links if they are public
+- TODO: education, if it should be shown
+- Pour Kings is left out because it is not on LinkedIn
 ## Privacy check
 
 The site is public. Before launch, confirm it does not include:

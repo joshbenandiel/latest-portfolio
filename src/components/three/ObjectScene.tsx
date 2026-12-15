@@ -5,16 +5,13 @@ import { type ComponentType, useLayoutEffect } from "react";
 import type { Group } from "three";
 import { ArtObject } from "@/constants/objects";
 import { Moving, MovingContext } from "./Moving";
-import { Chart, Envelope, Laptop, Phone } from "./Objects";
+import { Envelope } from "./Objects";
 import { StudioLights } from "./Studio";
 
 type Item = { Model: ComponentType; tilt: [x: number, y: number, z: number]; scale: number };
 
 /* The still images in public/art use the same camera, tilt and scale. */
 const ITEMS: Record<ArtObject, Item> = {
-  [ArtObject.Laptop]: { Model: Laptop, tilt: [0.32, -0.5, 0], scale: 0.84 },
-  [ArtObject.Phone]: { Model: Phone, tilt: [0.1, -0.45, 0.12], scale: 1 },
-  [ArtObject.Chart]: { Model: Chart, tilt: [0.3, -0.5, 0], scale: 1 },
   [ArtObject.Envelope]: { Model: Envelope, tilt: [0.15, -0.4, 0.1], scale: 0.95 },
 };
 

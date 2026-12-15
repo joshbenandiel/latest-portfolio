@@ -6,10 +6,8 @@ import { CHARACTER, SPEECH } from "@/constants/text";
 import { MEDIA } from "@/constants/media";
 import { useLive3D } from "@/hooks/useLive3D";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useMotion } from "@/hooks/useMotion";
 import styles from "./Character.module.css";
 import { CharacterCanvas, type Talk } from "./character/CharacterCanvas";
-import { MotionToggle } from "./MotionToggle";
 import { SpeechBubble } from "./SpeechBubble";
 
 type Props = {
@@ -24,7 +22,6 @@ export function Character({ excited, progress }: Props) {
   const { visible } = useLive3D(container);
   const animated = !useMediaQuery(MEDIA.reducedMotion);
   const [ready, setReady] = useState(false);
-  const { playing } = useMotion();
   const showScene = animated && ready;
   const [text, setText] = useState<string>(SPEECH.lines[0]);
   const [talking, setTalking] = useState(false);
@@ -43,7 +40,7 @@ export function Character({ excited, progress }: Props) {
         {animated && (
           <div className={styles.scene}>
             <CharacterCanvas
-              playing={playing && visible}
+              playing={visible}
               excited={excited}
               progress={progress}
               onReady={() => setReady(true)}
@@ -53,12 +50,7 @@ export function Character({ excited, progress }: Props) {
           </div>
         )}
       </div>
-      {showScene && <SpeechBubble text={text} visible={talking && playing} />}
-      {showScene && (
-        <div className={styles.toggle}>
-          <MotionToggle />
-        </div>
-      )}
+      {showScene && <SpeechBubble text={text} visible={talking} />}
     </div>
   );
 }

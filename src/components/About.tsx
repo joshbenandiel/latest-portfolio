@@ -48,7 +48,7 @@ export function About() {
               <li key={role} className={styles.row}>
                 <span className={styles.muted}>{dates}</span>
                 <span>{role}</span>
-                <span className={styles.muted}>{note}</span>
+                <span className={styles.note}>{note}</span>
               </li>
             ))}
           </ul>

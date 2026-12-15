@@ -23,8 +23,9 @@ export const ART = {
   design: "/art/design.webp",
   build: "/art/build.webp",
   launch: "/art/launch.webp",
-  laptop: "/art/laptop.webp",
-  phone: "/art/phone.webp",
-  chart: "/art/chart.webp",
+  store: "/art/store.webp",
+  social: "/art/social.webp",
+  games: "/art/games.webp",
+  property: "/art/property.webp",
   envelope: "/art/envelope.webp",
 } as const;

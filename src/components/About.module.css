@@ -42,9 +42,24 @@
   font-size: var(--size-small);
 }
 
+.note {
+  max-width: var(--text-width);
+  color: var(--muted);
+}
+
+/* One line per row: label or dates, then the rest. */
 @media (min-width: 768px) {
   .columns {
-    grid-template-columns: 1fr 1fr;
     gap: var(--space-64);
+  }
+
+  .row {
+    grid-template-columns: 1fr 3fr;
+    align-items: baseline;
+    gap: var(--space-4) var(--space-32);
+  }
+
+  .note {
+    grid-column: 2;
   }
 }

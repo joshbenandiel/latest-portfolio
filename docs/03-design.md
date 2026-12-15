@@ -21,20 +21,18 @@
 | --- | --- | --- |
 | Header | Logo and name, links to Projects, About and Contact, resume | Stays at the top |
 | Introduction | Large greeting with your name, animated character, one-sentence statement, availability, contact button | The greeting splits apart, the character looks from side to side, and the floating shapes glide apart |
-| Projects | One large card per project: summary, role, result, technology, artwork | Cards stack on top of each other (from 768px) |
+| Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
 | How I work | Design, Build, Launch | A pinned 3D object changes with each step and turns as you scroll (from 768px) |
 | About | Statement, skills, recent experience | Words brighten as you read |
 | Contact | Message, email, GitHub, LinkedIn. Also closes every other page. | The panel grows into place |
 
 ## Project page, in order
 
-1. Title, one-line summary, role, dates, technology, links
-2. Main screenshot
-3. Problem and constraints
-4. Key decision, including what was rejected
-5. Result
-6. Looking back
-7. Link to the next project
+1. Title, one-line summary, role, platforms
+2. Illustration, with a note that it is not a screenshot
+3. What I built, as a short list
+4. Stack: each tool and what it was used for
+5. Link to the next project
 
 ## Color
 
@@ -97,32 +95,32 @@ Both fonts are open source and served from our own site. Body text is at most 60
 - A speech bubble shows while it talks. Hovers and taps go through the lines in `SPEECH` (`src/constants/text.ts`), and the contact button has its own line. The lines only repeat what the page already says, so screen readers skip them.
 - The floating shapes move away from the cursor, and spin off and return when clicked or tapped.
 - Scrolling through the introduction moves the shapes apart: each glides outward and up at its own speed while turning slowly, and never crosses the person. Scrolling back returns them to their places.
-- These reactions are extras, so nothing on the page depends on them. They stop with "Pause animation" and are off with reduced motion.
+- These reactions are extras, so nothing on the page depends on them. They are off with reduced motion.
 - The floating shapes are separate images, placed around the person as in the original and further apart on wide screens. Their positions are in `src/constants/holograms.ts`.
 - If the illustration changes, it must be split again and the positions in `src/components/character/shader.ts` measured again.
 
 ## 3D objects
 
 - Everything is built in code, with smooth shapes, soft light and no outlines. The edges are lit in teal and violet.
-- From 768px, the objects are live 3D. They sway, and each has one moving part: the laptop lid, chat bubble, chart bars and ring, envelope seal, cursor and rocket flame.
+- From 768px, the objects are live 3D. They sway, and each has one moving part: the envelope seal, cursor and rocket flame.
 - Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
 
 ## Generated images
 
-- The browser tab icon (`src/app/icon.png`) shows the logo on the page background.
+- The project pictures (`store.webp`, `social.webp`, `games.webp` and `property.webp`) are drawn in `docs/art/covers.html`, as 1200 by 1200 images with a transparent background. They show invented app screens in the site colors, with no real brands.`src/app/icon.png`) shows the logo on the page background.
 - The images in `public/art/` and `src/app/icon.png` do not update by themselves. Render them again whenever an object, the character or their colors change.
 - Live scenes stop drawing when scrolled out of view.
 ## Motion
 
 - Hover and focus changes take 150ms. Artwork may take 300ms.
 - Scroll effects use transforms, opacity and color only, so the page never shifts.
-- "Pause animation" stops everything that moves by itself, on every page. It is at the bottom of each page, and under the character.
+- There is no pause button. It was removed on 16 December 2026 by request. Visitors stop the movement with the reduced-motion setting on their device.
 - With reduced motion, nothing is pinned, stacked or moved, and all content is in its final state.
 - No custom cursors, text typing effects or particles behind the page. The sparks belong to the character artwork.
 
 ## Accessibility
 
-Target: WCAG 2.2 level AA.
+Target: WCAG 2.2 level AA, with one known exception: criterion 2.2.2 asks for a way on the page to pause movement that runs by itself.
 
 - Text contrast of at least 4.5:1
 - Everything works with a keyboard, and focus is always visible, including on stacked cards

@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site. Status: **design built, content needed**. Text in `[brackets]` is placeholder, and so are the project names and artwork.
+Personal portfolio site. Status: **design built, content needed**. Text in `[brackets]` is placeholder.
 
 ## Run it
 

@@ -7,8 +7,8 @@ Exception: the pages in phase 3 were designed and built with placeholder text be
 ## Phase 1: Content
 
 - [ ] Fill in the basics and introduction in [02-content.md](02-content.md)
-- [ ] Choose two or three projects and answer the five questions for each
-- [ ] Collect screenshots and confirm permission to use them
+- [x] Choose four projects and describe their stack
+- [x] Draw an illustration for each project
 - [ ] Update the resume PDF
 - [ ] Confirm the assumptions in [01-brief.md](01-brief.md) and [04-technical.md](04-technical.md)
 
@@ -17,9 +17,9 @@ Exception: the pages in phase 3 were designed and built with placeholder text be
 ## Phase 2: Foundation
 
 - [x] Create the Next.js project
-- [ ] Create the Git repository
+- [x] Create the Git repository
 - [x] Add design tokens, fonts and the base layout
-- [ ] Add the project schema
+- [x] Add the project schema
 - [ ] Set up automated checks and preview deployments
 
 **Done when:** a page using the real fonts and colors is live on a preview URL, and all checks pass.

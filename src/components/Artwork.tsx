@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import type { ArtObject } from "@/constants/objects";
 import { useLive3D } from "@/hooks/useLive3D";
-import { useMotion } from "@/hooks/useMotion";
 import styles from "./Artwork.module.css";
 
 const ObjectScene = dynamic(() => import("./three/ObjectScene"), { ssr: false });
@@ -21,7 +20,6 @@ type Props = {
 export function Artwork({ src, alt, object, className = "" }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const { live, visible } = useLive3D(container);
-  const { playing } = useMotion();
   const [ready, setReady] = useState(false);
   const showScene = live && object !== undefined;
 
@@ -38,7 +36,7 @@ export function Artwork({ src, alt, object, className = "" }: Props) {
       />
       {showScene && (
         <div className={styles.scene} aria-hidden="true">
-          <ObjectScene object={object} playing={playing && visible} onReady={() => setReady(true)} />
+          <ObjectScene object={object} playing={visible} onReady={() => setReady(true)} />
         </div>
       )}
     </div>

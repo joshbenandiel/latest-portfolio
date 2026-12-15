@@ -5,7 +5,6 @@ import { useCallback, useRef, useState } from "react";
 import { ART } from "@/constants/routes";
 import { PROCESS } from "@/constants/text";
 import { useLive3D } from "@/hooks/useLive3D";
-import { useMotion } from "@/hooks/useMotion";
 import { throughCenter, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Artwork } from "./Artwork";
 import styles from "./Process.module.css";
@@ -23,7 +22,6 @@ export function Process() {
   const steps = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const { live, visible } = useLive3D(steps);
-  const { playing } = useMotion();
   const [ready, setReady] = useState(false);
 
   const onProgress = useCallback((value: number) => {
@@ -38,7 +36,7 @@ export function Process() {
         {live && (
           <div className={styles.track} aria-hidden="true">
             <div className={styles.stage}>
-              <ProcessScene playing={visible} moving={playing} progress={progress} onReady={() => setReady(true)} />
+              <ProcessScene playing={visible} progress={progress} onReady={() => setReady(true)} />
             </div>
           </div>
         )}

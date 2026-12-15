@@ -24,11 +24,3 @@
   width: 100%;
   height: 100%;
 }
-
-/* Sits in the space below the scene, so the page does not move when it appears. */
-.toggle {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-}

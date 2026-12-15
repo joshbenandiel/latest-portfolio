@@ -31,15 +31,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const facts = [
     { label: PROJECT_PAGE.role, value: project.role },
-    { label: PROJECT_PAGE.dates, value: project.dates },
-    { label: PROJECT_PAGE.technology, value: project.technology.join(", ") },
-    { label: PROJECT_PAGE.links, value: project.links },
-  ];
-  const sections = [
-    { title: PROJECT_PAGE.problem, body: project.problem },
-    { title: PROJECT_PAGE.decision, body: project.decision },
-    { title: PROJECT_PAGE.result, body: project.result },
-    { title: PROJECT_PAGE.lookingBack, body: project.lookingBack },
+    { label: PROJECT_PAGE.platforms, value: project.platforms },
   ];
 
   return (
@@ -57,16 +49,31 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
       </div>
 
-      <div className={styles.cover}>
+      <figure className={styles.cover}>
         <Cover project={project} />
-      </div>
+        <figcaption>{PROJECT_PAGE.coverNote}</figcaption>
+      </figure>
 
-      {sections.map(({ title, body }) => (
-        <section key={title} className={styles.section}>
-          <h2>{title}</h2>
-          <p>{body}</p>
-        </section>
-      ))}
+      <section className={styles.section}>
+        <h2>{PROJECT_PAGE.built}</h2>
+        <ul className={styles.built}>
+          {project.built.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.section}>
+        <h2>{PROJECT_PAGE.stack}</h2>
+        <dl className={styles.stack}>
+          {project.stack.map(({ name, use }) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{use}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <Link href={ROUTE.project(next.slug)} className={styles.next}>
         <span className={styles.nextLabel}>{PROJECT_PAGE.next}</span>

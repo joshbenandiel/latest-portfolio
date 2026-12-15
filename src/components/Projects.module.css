@@ -72,8 +72,12 @@
 @media (min-width: 768px) {
   .card {
     grid-template-columns: 2fr 3fr;
-    height: min(70svh, 600px);
-    min-height: 460px;
+    min-height: max(460px, min(70svh, 600px));
+  }
+
+  /* The text sets the height, and the artwork fills it. */
+  .card > :last-child {
+    contain: size;
   }
 
   .details {

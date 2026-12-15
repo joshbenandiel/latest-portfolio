@@ -58,12 +58,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <dd>{project.role}</dd>
             </div>
             <div>
-              <dt>{WORK.result}</dt>
-              <dd>{project.result}</dd>
+              <dt>{WORK.platforms}</dt>
+              <dd>{project.platforms}</dd>
             </div>
             <div>
-              <dt>{WORK.technology}</dt>
-              <dd>{project.technology.join(", ")}</dd>
+              <dt>{WORK.stack}</dt>
+              <dd>{project.stack.map(({ name }) => name).join(", ")}</dd>
             </div>
           </dl>
         </div>

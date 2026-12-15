@@ -7,7 +7,6 @@ import { CONTACT } from "@/constants/text";
 import { entering, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Artwork } from "./Artwork";
 import styles from "./Contact.module.css";
-import { MotionToggle } from "./MotionToggle";
 
 /** Closes every page. The entries become links once the addresses are known. */
 export function Contact() {
@@ -28,7 +27,6 @@ export function Contact() {
         </div>
         <Artwork className={styles.art} src={ART.envelope} alt="" object={ArtObject.Envelope} />
       </div>
-      <MotionToggle />
     </footer>
   );
 }

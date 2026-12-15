@@ -60,32 +60,23 @@ Components and pages contain no hard-coded strings. This covers visible text, `a
 
 ## Project schema
 
-The build fails if a required field is missing. The table is the target. The current type in `src/content/projects.ts` uses plain text for dates and links until there are real projects.
+The type is in `src/content/projects.ts`. The build fails if a field is missing.
 
-Static export has no image optimizer, so screenshots must be resized and compressed before they are added.
+| Field | Type |
+| --- | --- |
+| `slug`, `title`, `role`, `platforms` | text |
+| `summary` | text, 160 characters at most |
+| `built` | list of text |
+| `stack` | list of tool names, each with what it was used for |
+| `cover`, `coverAlt` | image path, and a description of it |
+| `panel` | color behind the image |
 
-| Field | Type | Required |
-| --- | --- | --- |
-| `title` | text | yes |
-| `summary` | text, 160 characters at most | yes |
-| `type` | `client`, `employer`, `school` or `personal` | yes |
-| `role` | text | yes |
-| `started` | date | yes |
-| `ended` | date | no, leave out if ongoing |
-| `stack` | list of text | yes |
-| `cover` | image | yes |
-| `coverAlt` | text | yes |
-| `result` | text | yes |
-| `liveUrl` | URL | no |
-| `sourceUrl` | URL | no |
-| `order` | number | yes |
-| `draft` | true or false | no, defaults to false |
-
+Static export has no image optimizer, so images must be resized and compressed before they are added.
 ## Scroll effects
 
 `useScrollProgress` writes a number from 0 to 1 to the `--progress` CSS variable, and the styles do the rest. No animation library is used. Styles must look finished when `--progress` is missing, because reduced-motion visitors never get it.
 
-`useMotion` is the single on/off switch for animation that runs by itself. New 3D scenes must respect it. They must also never create shapes or redraw textures while running: only move, turn and scale what exists. The character follows the same rule: its pictures are loaded once and only numbers change per frame. CSS animations are paused for you in `global.css`.
+Animation that runs by itself must be off with reduced motion, and 3D scenes must stop drawing when scrolled out of view. Scenes must never create shapes or redraw textures while running: only move, turn and scale what exists. The character follows the same rule: its pictures are loaded once and only numbers change per frame. CSS animations are turned off for reduced motion in `global.css`.
 
 ## Quality targets
 

@@ -4,7 +4,6 @@ import { type CSSProperties, type RefObject, useEffect, useRef } from "react";
 import { HOLOGRAMS } from "@/constants/holograms";
 import { MEDIA } from "@/constants/media";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { useMotion } from "@/hooks/useMotion";
 import styles from "./Holograms.module.css";
 
 const REACH = 150; // pixels within which the cursor pushes a shape away
@@ -33,8 +32,7 @@ type Props = {
  */
 export function Holograms({ progress }: Props) {
   const container = useRef<HTMLDivElement>(null);
-  const { playing } = useMotion();
-  const active = !useMediaQuery(MEDIA.reducedMotion) && playing;
+  const active = !useMediaQuery(MEDIA.reducedMotion);
 
   useEffect(() => {
     const element = container.current;

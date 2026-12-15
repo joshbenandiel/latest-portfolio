@@ -6,7 +6,7 @@ import styles from "./Cover.module.css";
 export function Cover({ project }: { project: Project }) {
   return (
     <div className={styles.cover} data-panel={project.panel}>
-      <Artwork className={styles.art} src={project.cover} alt={project.coverAlt} object={project.coverObject} />
+      <Artwork className={styles.art} src={project.cover} alt={project.coverAlt} />
     </div>
   );
 }

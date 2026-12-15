@@ -9,12 +9,12 @@ Get the right person to contact me after a short visit. Every page either helps 
 | Visitor | What they need | Where they get it |
 | --- | --- | --- |
 | Recruiter | Role, skills, location and resume, within seconds | Home page, resume link |
-| Hiring manager or senior engineer | Proof of judgment and quality | Case studies, source code |
-| Potential client | Confidence that I can solve their problem | Case study results, contact |
+| Hiring manager or senior engineer | Which tools I used, and for what | Project pages |
+| Potential client | Confidence that I can build their kind of product | Project pages, contact |
 
-The primary audience is the **hiring manager**. When two needs conflict, theirs wins.
+The primary audience is the **potential client**. When two needs conflict, theirs wins.
 
-> Assumption: this portfolio is for getting a software or web development job. If it is mainly for freelance clients, make the client primary and lead with results and services instead.
+> Changed on 15 December 2026: the projects show the stack and the kind of product, without naming clients. They replaced detailed case studies.
 
 ## What a visitor should remember
 
@@ -27,7 +27,7 @@ The primary audience is the **hiring manager**. When two needs conflict, theirs 
 **Included**
 
 - Home page: introduction with one animated character, selected projects, how I work, short about section, contact
-- One page per featured project, two or three in total
+- One page per featured project, four in total
 - Downloadable resume (PDF)
 - Custom 404 page
 
@@ -44,7 +44,7 @@ The primary audience is the **hiring manager**. When two needs conflict, theirs 
 ## Success criteria
 
 - A person who has never met me can say what I do after ten seconds on the home page. Test with three people.
-- Every featured project has a working demo or source link, or says why it has neither.
+- Every featured project shows what was built, and what each tool was used for.
 - The site meets the quality targets in [04-technical.md](04-technical.md#quality-targets).
 - After launch: at least one genuine enquiry or interview that mentions the site.
 

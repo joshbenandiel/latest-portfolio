@@ -26,7 +26,7 @@ type ModelsProps = { playing: boolean; progress: RefObject<number> };
 function Models({ playing, progress }: ModelsProps) {
   const groups = useRef<(Group | null)[]>([]);
 
-  // Follows the scroll position, so it also works while other motion is paused.
+  // Follows the scroll position.
   useFrame((_, frameDelta) => {
     if (!playing) return;
     const delta = Math.min(frameDelta, 0.1);
@@ -62,13 +62,9 @@ function Models({ playing, progress }: ModelsProps) {
   ));
 }
 
-type Props = ModelsProps & {
-  /** Whether the objects also move by themselves. */
-  moving: boolean;
-  onReady: () => void;
-};
+type Props = ModelsProps & { onReady: () => void };
 
-export default function ProcessScene({ moving, onReady, ...models }: Props) {
+export default function ProcessScene({ onReady, ...models }: Props) {
   return (
     <Canvas
       flat
@@ -79,7 +75,7 @@ export default function ProcessScene({ moving, onReady, ...models }: Props) {
       onCreated={onReady}
     >
       <StudioLights />
-      <MovingContext value={moving}>
+      <MovingContext value={models.playing}>
         <Models {...models} />
       </MovingContext>
     </Canvas>

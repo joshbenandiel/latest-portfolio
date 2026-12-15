@@ -1,7 +1,4 @@
 .footer {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-16);
   padding-block: var(--space-48) var(--space-32);
 }
 

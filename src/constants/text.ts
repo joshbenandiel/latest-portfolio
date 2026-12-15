@@ -37,16 +37,11 @@ export const SPEECH = {
   contact: "Let’s talk!",
 } as const;
 
-export const MOTION = {
-  pause: "Pause animation",
-  play: "Play animation",
-} as const;
-
 export const WORK = {
   title: "Selected projects",
   role: "Role",
-  result: "Result",
-  technology: "Technology",
+  platforms: "Platforms",
+  stack: "Stack",
 } as const;
 
 export const PROCESS = {
@@ -57,27 +52,82 @@ export const PROCESS = {
   },
   build: {
     title: "Build",
-    body: "[How you build it: the tools you use and what you care about most. One or two sentences.]",
+    body: "I build in TypeScript with React and Next.js for the web, and React Native for iOS and Android. Layouts are made for phones as well as desktops.",
   },
   launch: {
     title: "Launch",
-    body: "[How you ship it and what happens afterwards: testing, measuring, improving. One or two sentences.]",
+    body: "I’ve used Vitest to test key flows before release, then Sentry and Firebase to track errors and usage afterwards.",
   },
 } as const;
 
 export const ABOUT = {
   title: "About me",
   statement:
-    "[Two or three sentences about what you do now and how you got here. Keep it personal and specific, the way you would explain it to someone you just met.]",
+    "I build web and mobile apps with React, Next.js and React Native. So far that includes online stores, property listings, live voice and video rooms, and real-time betting. I often build both the app customers use and the admin tools behind it.",
   skillsTitle: "Skills",
   skills: [
-    { group: "Use regularly", items: ["[Skill]", "[Skill]", "[Skill]", "[Skill]"] },
-    { group: "Have worked with", items: ["[Skill]", "[Skill]", "[Skill]"] },
+    {
+      group: "Use regularly",
+      items: [
+        "React",
+        "Next.js",
+        "React Native",
+        "Expo",
+        "TypeScript",
+        "Redux Toolkit",
+        "TanStack Query",
+        "Tailwind CSS",
+        "Radix UI",
+        "React Hook Form",
+        "Firebase",
+      ],
+    },
+    {
+      group: "Have worked with",
+      items: [
+        "Zustand",
+        "Redux-Saga",
+        "Server-Sent Events",
+        "Agora",
+        "AG Grid",
+        "Material UI",
+        "Sass",
+        "Vitest",
+        "Sentry",
+        "AppsFlyer",
+        "Stripe",
+        "PayPal",
+        "wagmi",
+      ],
+    },
   ],
   experienceTitle: "Experience",
   experience: [
-    { dates: "[Dates]", role: "[Role, organisation]", note: "[One thing you achieved]" },
-    { dates: "[Dates]", role: "[Role or course, organisation]", note: "[One thing you achieved]" },
+    {
+      dates: "January 2026 – Present",
+      role: "Frontend engineer, Sovrun",
+      note: "Build betting games that run inside partner casino sites, and marketing websites.",
+    },
+    {
+      dates: "October 2023 – January 2026",
+      role: "Mobile and frontend developer, Playfriends",
+      note: "Built the web app, the iOS and Android app, and a Telegram mini app for live voice and video rooms.",
+    },
+    {
+      dates: "February 2024 – November 2025",
+      role: "React Native and frontend developer, Thirst (part-time)",
+      note: "Built the online store, the iOS and Android app, and the admin and store portals.",
+    },
+    {
+      dates: "November 2024 – October 2025",
+      role: "React Native and frontend developer, Asia Manila Prime Properties (part-time)",
+      note: "Built the property listings website, the iOS and Android app, and chat for clients and brokers.",
+    },
+    {
+      dates: "July 2022 – October 2023",
+      role: "React web developer, MetaverseGo",
+      note: "Built login, wallet, marketplace, game pass and rewards screens for a web3 gaming app.",
+    },
   ],
 } as const;
 
@@ -91,13 +141,10 @@ export const CONTACT = {
 
 export const PROJECT_PAGE = {
   role: "Role",
-  dates: "Dates",
-  technology: "Technology",
-  links: "Links",
-  problem: "Problem and constraints",
-  decision: "Key decision",
-  result: "Result",
-  lookingBack: "Looking back",
+  platforms: "Platforms",
+  coverNote: "An illustration of this kind of app, not a screenshot.",
+  built: "What I built",
+  stack: "Stack, and what I used it for",
   next: "Next project",
 } as const;
 

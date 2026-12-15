@@ -116,11 +116,6 @@ main:focus {
   }
 }
 
-/* Set by the pause button; see useMotion. */
-[data-motion="paused"] * {
-  animation-play-state: paused !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
