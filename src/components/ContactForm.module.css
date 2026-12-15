@@ -1,0 +1,137 @@
+.form {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-24);
+  min-width: 0;
+  padding: var(--space-24);
+  border-radius: var(--space-24);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-24);
+  min-width: 0;
+  animation: enter 300ms ease-out;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-24));
+  }
+}
+
+/* Focused by code when the step changes, not by the visitor. */
+.step h3:focus {
+  outline: none;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.choices button,
+.plain,
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 150ms,
+    color 150ms,
+    transform 150ms;
+}
+
+.choices button {
+  padding: var(--space-8) var(--space-24);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+}
+
+.choices button:hover,
+.plain:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.choices button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.message {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.message p {
+  color: var(--muted);
+}
+
+/* Grows with the text where the browser supports it, and scrolls elsewhere. */
+.message textarea {
+  width: 100%;
+  max-height: 320px;
+  padding: var(--space-16);
+  border: 1px solid var(--muted);
+  border-radius: var(--space-16);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  field-sizing: content;
+  min-height: 5lh;
+  resize: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+}
+
+.send {
+  padding: var(--space-8) var(--space-32);
+  border-radius: var(--radius);
+  background: var(--gradient);
+  color: var(--bg);
+}
+
+.send:hover {
+  transform: scale(1.05);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  min-height: var(--touch-target);
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.footer p {
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .form {
+    min-height: 320px;
+    padding: var(--space-32);
+  }
+}

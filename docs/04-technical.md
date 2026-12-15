@@ -103,7 +103,7 @@ Measure the first five on the production build, not the development server.
 
 - No secrets in the repository. The first release needs none.
 - Security headers, including a content security policy
-- No cookies. If analytics are added, use a cookieless service.
+- The contact form stores and sends nothing. It builds an email link, and the visitor sends the message from their own email app. Sending directly would need a form service, and a privacy note. If analytics are added, use a cookieless service.
 
 ## Checks before every merge
 

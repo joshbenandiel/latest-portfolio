@@ -14,6 +14,13 @@ export const ROUTE = {
   project: (slug: string) => `/projects/${slug}`,
 } as const;
 
+/** Ways to reach the owner. These are public. */
+export const CONTACT_LINK = {
+  email: "mailto:joshjacinto22@gmail.com",
+  github: "https://github.com/joshbenandiel",
+  linkedin: "https://www.linkedin.com/in/joshua-jacinto-b357541b2/",
+} as const;
+
 /** Files in public/. */
 export const ART = {
   character: "/art/character.webp",

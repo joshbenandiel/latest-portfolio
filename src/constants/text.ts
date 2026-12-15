@@ -23,7 +23,7 @@ export const INTRO = {
   label: "Introduction",
   greeting: "Hi, I’m",
   statement: "Frontend developer building web and mobile apps.",
-  availability: "[Available for: full-time, freelance or remote]",
+  availability: "Open to new web and mobile work.",
   contactButton: "Contact me",
 } as const;
 
@@ -133,12 +133,47 @@ export const ABOUT = {
 
 export const CONTACT = {
   title: "Let’s talk",
-  body: "[What people should contact you about, and how soon you usually reply.]",
-  email: "[your email]",
-  github: "[GitHub]",
-  linkedin: "[LinkedIn]",
+  body: "Looking for a frontend developer? Tell me what you need.",
+  email: "joshjacinto22@gmail.com",
+  github: "GitHub",
+  linkedin: "LinkedIn",
 } as const;
 
+/** Two questions to tap through. Each answer adds one sentence, and the visitor can edit the result. */
+export const CONTACT_FORM = {
+  steps: [
+    {
+      text: "What do you need a frontend developer for?",
+      choices: [
+        { label: "Full-time role", says: "I’m looking for a frontend developer for a full-time role." },
+        { label: "Part-time role", says: "I’m looking for a frontend developer for a part-time role." },
+        { label: "Freelance project", says: "I’m looking for a frontend developer for a freelance project." },
+        { label: "Something else", says: "I’d like to talk about working together." },
+      ],
+    },
+    {
+      text: "Web or mobile?",
+      choices: [
+        { label: "Web", says: "It’s for the web." },
+        { label: "Mobile", says: "It’s for a mobile app." },
+        { label: "Both", says: "It’s for web and mobile." },
+        { label: "Not sure yet", says: "We can talk about whether it’s web or mobile." },
+      ],
+    },
+  ],
+  progress: (step: number, total: number) => `${step} of ${total}`,
+  ready: "Your message is ready.",
+  hint: "Send it as it is, or make it your own.",
+  /** Email links break when they are too long. */
+  longest: 1000,
+  subject: "Looking for a frontend developer",
+  greeting: "Hi Josh,",
+  send: "Open email",
+  copy: "Copy",
+  copied: "Copied",
+  copyFailed: "Copying didn’t work. Please use Open email.",
+  back: "Back",
+} as const;
 export const PROJECT_PAGE = {
   role: "Role",
   platforms: "Platforms",

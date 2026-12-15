@@ -2,13 +2,14 @@
 
 import { useRef } from "react";
 import { ArtObject } from "@/constants/objects";
-import { ART, SECTION_ID } from "@/constants/routes";
+import { ART, CONTACT_LINK, SECTION_ID } from "@/constants/routes";
 import { CONTACT } from "@/constants/text";
 import { entering, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Artwork } from "./Artwork";
 import styles from "./Contact.module.css";
+import { ContactForm } from "./ContactForm";
 
-/** Closes every page. The entries become links once the addresses are known. */
+/** Closes every page. */
 export function Contact() {
   const footer = useRef<HTMLElement>(null);
   useScrollProgress(footer, entering);
@@ -20,11 +21,18 @@ export function Contact() {
           <h2>{CONTACT.title}</h2>
           <p>{CONTACT.body}</p>
           <ul className={styles.links}>
-            <li>{CONTACT.email}</li>
-            <li>{CONTACT.github}</li>
-            <li>{CONTACT.linkedin}</li>
+            <li>
+              <a href={CONTACT_LINK.email}>{CONTACT.email}</a>
+            </li>
+            <li>
+              <a href={CONTACT_LINK.github}>{CONTACT.github}</a>
+            </li>
+            <li>
+              <a href={CONTACT_LINK.linkedin}>{CONTACT.linkedin}</a>
+            </li>
           </ul>
         </div>
+        <ContactForm />
         <Artwork className={styles.art} src={ART.envelope} alt="" object={ArtObject.Envelope} />
       </div>
     </footer>

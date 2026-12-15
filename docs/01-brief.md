@@ -12,9 +12,9 @@ Get the right person to contact me after a short visit. Every page either helps 
 | Hiring manager or senior engineer | Which tools I used, and for what | Project pages |
 | Potential client | Confidence that I can build their kind of product | Project pages, contact |
 
-The primary audience is the **potential client**. When two needs conflict, theirs wins.
+The primary audience is **anyone who needs a frontend developer now**, as an employer or a client. When two needs conflict, theirs wins.
 
-> Changed on 15 December 2026: the projects show the stack and the kind of product, without naming clients. They replaced detailed case studies.
+> The audience was widened from clients to employers and clients on 16 December 2026, because the owner is looking for work. Changed on 15 December 2026: the projects show the stack and the kind of product, without naming clients. They replaced detailed case studies.
 
 ## What a visitor should remember
 
@@ -28,6 +28,7 @@ The primary audience is the **potential client**. When two needs conflict, their
 
 - Home page: introduction with one animated character, selected projects, how I work, short about section, contact
 - One page per featured project, four in total
+- Contact form with two questions to tap. It writes a message that can be edited, and opens the visitor's email app. It needs no backend. Added on 16 December 2026
 - Downloadable resume (PDF)
 - Custom 404 page
 
@@ -37,7 +38,6 @@ The primary audience is the **potential client**. When two needs conflict, their
 | --- | --- |
 | Blog | An empty or abandoned blog looks worse than none. Add it once three posts are written. |
 | Content management system | One author who can edit Markdown does not need one. |
-| Contact form | It needs spam protection and a backend. An email link does the job. |
 | Skill percentage bars | "JavaScript 85%" means nothing. Projects show skill better. |
 | Testimonials | Add them only when real people have given real quotes. |
 

@@ -13,10 +13,10 @@ On the site, unfinished text appears in `[brackets]`. Interface text is in `src/
 | Name to display | Josh Jacinto ("Josh" in the greeting) |
 | Role or target role | Frontend developer, web and mobile apps |
 | Location and time zone | TODO (city and country only) |
-| Available for | TODO (full-time, freelance, internship, remote) |
-| Public email | TODO (this will be visible to everyone) |
-| GitHub | TODO |
-| LinkedIn | TODO |
+| Available for | Open to new web and mobile work. TODO: confirm full-time, part-time or freelance, and remote |
+| Public email | joshjacinto22@gmail.com |
+| GitHub | https://github.com/joshbenandiel |
+| LinkedIn | https://www.linkedin.com/in/joshua-jacinto-b357541b2/ |
 | Domain name | TODO (own one, or still to buy) |
 | Resume PDF | TODO |
 

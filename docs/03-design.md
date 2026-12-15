@@ -24,7 +24,7 @@
 | Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
 | How I work | Design, Build, Launch | A pinned 3D object changes with each step and turns as you scroll (from 768px) |
 | About | Statement, skills, recent experience | Words brighten as you read |
-| Contact | Message, email, GitHub, LinkedIn. Also closes every other page. | The panel grows into place |
+| Contact | Message, email, GitHub, LinkedIn, and a two-tap form (kind of work, web or mobile) that writes a message the visitor can edit. Also closes every other page. | The panel grows into place |
 
 ## Project page, in order
 
