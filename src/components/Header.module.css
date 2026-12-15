@@ -1,0 +1,78 @@
+.header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+}
+
+/* Blurs the page behind the header, and fades out so that no edge shows. */
+.header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 calc(-1 * var(--space-24));
+  background: linear-gradient(color-mix(in srgb, var(--bg) 85%, transparent), transparent);
+  backdrop-filter: blur(var(--space-12));
+  mask: linear-gradient(black 50%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  height: var(--header-height);
+}
+
+.home,
+.links a,
+.pending {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.home {
+  flex-shrink: 0;
+  gap: var(--space-12);
+}
+
+.name {
+  display: none;
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--size-logo);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.links {
+  display: flex;
+  column-gap: var(--space-12);
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.links a {
+  transition: color 150ms;
+}
+
+.links a:hover {
+  color: var(--accent);
+}
+
+.links .pending {
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .name {
+    display: inline;
+  }
+
+  .links {
+    column-gap: var(--space-32);
+  }
+}

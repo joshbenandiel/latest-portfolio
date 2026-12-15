@@ -1,0 +1,21 @@
+.toggle {
+  min-height: var(--touch-target);
+  padding-inline: var(--space-8);
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--size-small);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+  cursor: pointer;
+}
+
+/* Nothing moves by itself, so there is nothing to pause. */
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}

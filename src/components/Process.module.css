@@ -1,0 +1,64 @@
+.section {
+  padding-block: var(--space-96);
+}
+
+.steps {
+  position: relative;
+}
+
+.step {
+  display: grid;
+  gap: var(--space-16);
+  padding-block: var(--space-32);
+}
+
+.art {
+  width: 75%;
+  margin-inline: auto;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-16);
+  max-width: var(--text-width);
+}
+
+.text h3 {
+  font-size: var(--size-title);
+}
+
+.text p {
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .step {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-64);
+    min-height: 90svh;
+    padding-block: 0;
+  }
+
+  .art {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  /* The live scene takes the place of the still images, in the same column. */
+  .steps[data-live="true"] .art {
+    visibility: hidden;
+  }
+
+  .track {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(50% - var(--space-32));
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}

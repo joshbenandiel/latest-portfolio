@@ -1,0 +1,52 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useRef, useState } from "react";
+import { ROUTE } from "@/constants/routes";
+import { INTRO, SITE } from "@/constants/text";
+import { throughPinned, useScrollProgress } from "@/hooks/useScrollProgress";
+import { Character } from "./Character";
+import { Holograms } from "./Holograms";
+import styles from "./Intro.module.css";
+
+export function Intro() {
+  const section = useRef<HTMLElement>(null);
+  const progress = useRef(0);
+  // The character reacts when the contact button is hovered or focused.
+  const [excited, setExcited] = useState(false);
+
+  const onProgress = useCallback((value: number) => {
+    progress.current = value;
+  }, []);
+  useScrollProgress(section, throughPinned, onProgress);
+
+  return (
+    <section ref={section} className={styles.intro} aria-label={INTRO.label}>
+      <div className={`container ${styles.pinned}`}>
+        <h1 className={styles.greeting}>
+          <span>{INTRO.greeting}</span> <span>{SITE.firstName}</span>
+        </h1>
+        <div className={styles.character}>
+          <Holograms progress={progress} />
+          <Character excited={excited} progress={progress} />
+        </div>
+        <div className={styles.text}>
+          <p className={styles.statement}>{INTRO.statement}</p>
+          <p className={styles.availability}>{INTRO.availability}</p>
+        </div>
+        <div className={styles.action}>
+          <Link
+            href={ROUTE.contact}
+            className={styles.button}
+            onPointerEnter={() => setExcited(true)}
+            onPointerLeave={() => setExcited(false)}
+            onFocus={() => setExcited(true)}
+            onBlur={() => setExcited(false)}
+          >
+            {INTRO.contactButton}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

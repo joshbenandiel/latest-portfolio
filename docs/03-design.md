@@ -1,0 +1,132 @@
+# Design
+
+## Principles
+
+1. **Bold, then clear.** A large greeting and an animated anime-style character make the first impression. The projects follow straight after.
+2. **Easy to scan, worth reading.** Headings alone should tell the story.
+3. **Scrolling drives the motion.** Scroll effects respond to the visitor. Text is never hidden while waiting for an animation.
+
+## Site map
+
+```text
+/                    Home
+/projects/[slug]     One page per project
+/resume.pdf          Resume
+/404                 Not found
+```
+
+## Home page, in order
+
+| Section | Contents | Scroll effect |
+| --- | --- | --- |
+| Header | Logo and name, links to Projects, About and Contact, resume | Stays at the top |
+| Introduction | Large greeting with your name, animated character, one-sentence statement, availability, contact button | The greeting splits apart, the character looks from side to side, and the floating shapes glide apart |
+| Projects | One large card per project: summary, role, result, technology, artwork | Cards stack on top of each other (from 768px) |
+| How I work | Design, Build, Launch | A pinned 3D object changes with each step and turns as you scroll (from 768px) |
+| About | Statement, skills, recent experience | Words brighten as you read |
+| Contact | Message, email, GitHub, LinkedIn. Also closes every other page. | The panel grows into place |
+
+## Project page, in order
+
+1. Title, one-line summary, role, dates, technology, links
+2. Main screenshot
+3. Problem and constraints
+4. Key decision, including what was rejected
+5. Result
+6. Looking back
+7. Link to the next project
+
+## Color
+
+All colors come from the character artwork. The site is always dark: deep navy with a soft teal glow on the left and a violet glow on the right. The main gradient runs teal, blue, violet, the same way as the light in the artwork. It appears only on the logo, the name in the greeting, the contact button and the contact panel. Cyan is for links, hover and keyboard focus only. Header and project links are white until hovered.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `bg` | `#0C1424` | Page background, and text on the gradient |
+| `surface` | `#141E35` | Cards |
+| `text` | `#EEF4FC` | Main text |
+| `muted` | `#A0B2CF` | Secondary text |
+| `border` | `#283854` | Decorative dividers |
+| `accent` | `#6FE5EC` | Links, hover, focus |
+| `gradient` | `clay-teal`, `clay-blue`, `clay-violet` | Name, contact button, contact panel |
+
+Colors for 3D objects and the panels behind them. The teal and violet also color the character's key lights and sparks.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `clay-mist` | `#DFEAF8` | Objects |
+| `clay-violet` | `#9B72F0` | Objects, project panel |
+| `clay-blue` | `#4B8FF2` | Objects, project panel |
+| `clay-teal` | `#4FDDE4` | Objects, project panel |
+| `clay-ink` | `#1B2542` | Objects |
+
+## Typography
+
+| Use | Font | Size |
+| --- | --- | --- |
+| Greeting | Bricolage Grotesque, 800, capitals | 16% of the screen width on phones, 15% from 768px, up to 28% of the screen height or 288px |
+| Name in the header | Bricolage Grotesque, 700 | 24px, from 768px only |
+| Section title | Bricolage Grotesque, 700 | 40px to 96px |
+| Project title | Bricolage Grotesque, 700 | 36px to 64px |
+| Lead text | Either font | 24px to 44px |
+| Small heading | Bricolage Grotesque, 700 | 28px to 36px |
+| Body | Instrument Sans, 400 | 17px to 18px, line height 1.6 |
+| Small text | Instrument Sans, 500 | 15px |
+
+The greeting uses the first name only and is sized to fit "Hi, I'm Josh" on one line. The full name is in the header and page title. If the name changes, adjust `--size-display`.
+
+The logo is a glowing J between code brackets, in teal, blue and violet (`docs/art/logo-original.webp`). The site uses `public/art/logo.webp`, the same artwork without its background. The full name follows in plain text color. The brackets open a little every 4 seconds, and when hovered or focused. On phones only the mark is shown, because the name does not fit.
+
+Both fonts are open source and served from our own site. Body text is at most 60 characters wide.
+
+## Layout
+
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px
+- Corner radius: 32px for cards, 24px for panels inside them
+- Maximum content width: 1280px
+- Page margins: 20px on phones, 32px from 768px
+- Designed for 360px wide first, then extended at 768px. The introduction puts its text beside the character only on wide screens (5:4 or wider)
+
+## Character
+
+- The original illustration (`docs/art/developer-original.webp`) is split into the person and the floating shapes. Its room is not used, so that attention stays on the person.
+- The person (`public/art/developer.webp`) stands in the center of the introduction and is brought to life by code that moves parts of the picture. It is not a 3D model, so it can turn its head a little but cannot show its side or back.
+- It breathes, blinks, types, and turns its head and eyes toward the cursor. Its hair sways and light runs through the neon lines. It smiles, talks and types faster when the contact button is hovered or focused. Scrolling turns its head from side to side.
+- It is animated on phones too. Reduced-motion visitors and browsers without WebGL 2 get a still image.
+- It responds to visitors. Hovering it makes it talk for a moment, then keep an open smile. A click or tap makes it blink, talk and sends a ring of light through the neon. When the visitor types, its fingers strike the matching side of the keyboard. Nothing typed is stored or sent. Tapping its keyboard does the same.
+- A speech bubble shows while it talks. Hovers and taps go through the lines in `SPEECH` (`src/constants/text.ts`), and the contact button has its own line. The lines only repeat what the page already says, so screen readers skip them.
+- The floating shapes move away from the cursor, and spin off and return when clicked or tapped.
+- Scrolling through the introduction moves the shapes apart: each glides outward and up at its own speed while turning slowly, and never crosses the person. Scrolling back returns them to their places.
+- These reactions are extras, so nothing on the page depends on them. They stop with "Pause animation" and are off with reduced motion.
+- The floating shapes are separate images, placed around the person as in the original and further apart on wide screens. Their positions are in `src/constants/holograms.ts`.
+- If the illustration changes, it must be split again and the positions in `src/components/character/shader.ts` measured again.
+
+## 3D objects
+
+- Everything is built in code, with smooth shapes, soft light and no outlines. The edges are lit in teal and violet.
+- From 768px, the objects are live 3D. They sway, and each has one moving part: the laptop lid, chat bubble, chart bars and ring, envelope seal, cursor and rocket flame.
+- Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
+
+## Generated images
+
+- The browser tab icon (`src/app/icon.png`) shows the logo on the page background.
+- The images in `public/art/` and `src/app/icon.png` do not update by themselves. Render them again whenever an object, the character or their colors change.
+- Live scenes stop drawing when scrolled out of view.
+## Motion
+
+- Hover and focus changes take 150ms. Artwork may take 300ms.
+- Scroll effects use transforms, opacity and color only, so the page never shifts.
+- "Pause animation" stops everything that moves by itself, on every page. It is at the bottom of each page, and under the character.
+- With reduced motion, nothing is pinned, stacked or moved, and all content is in its final state.
+- No custom cursors, text typing effects or particles behind the page. The sparks belong to the character artwork.
+
+## Accessibility
+
+Target: WCAG 2.2 level AA.
+
+- Text contrast of at least 4.5:1
+- Everything works with a keyboard, and focus is always visible, including on stacked cards
+- A skip link, correct landmarks and headings in order
+- Useful alternative text on screenshots
+- Touch targets of at least 44px for main actions
+- No loss of content at 200% zoom

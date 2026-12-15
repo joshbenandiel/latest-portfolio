@@ -1,0 +1,48 @@
+/* --spread moves the shapes further apart where there is room beside the character. */
+.holograms {
+  --spread: 1;
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Moved by Holograms.tsx when the cursor comes near. */
+.holograms span {
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(50% + var(--x) * var(--spread) * 1%);
+  width: calc(var(--width) * 1%);
+  translate: -50% -50%;
+}
+
+.holograms img {
+  width: 100%;
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+.holograms span:nth-child(2n) img {
+  animation-duration: 9s;
+  animation-delay: -4s;
+}
+
+.holograms span:nth-child(3n) img {
+  animation-duration: 8s;
+  animation-delay: -6s;
+}
+
+@keyframes float {
+  from {
+    transform: translate(-6%, 12%) rotate(-7deg);
+  }
+
+  to {
+    transform: translate(6%, -12%) rotate(7deg);
+  }
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 5 / 4) {
+  .holograms {
+    --spread: 1.4;
+  }
+}

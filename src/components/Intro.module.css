@@ -1,0 +1,168 @@
+/* --progress goes from 0 to 1 while the intro is pinned to the screen. */
+.intro {
+  --shift: calc(var(--progress, 0) * 60vw);
+}
+
+.pinned {
+  display: grid;
+  align-content: center;
+  gap: var(--space-24);
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + var(--space-16));
+  padding-bottom: var(--space-32);
+}
+
+.intro {
+  overflow-x: clip;
+}
+
+.greeting {
+  font-size: var(--size-display);
+  font-weight: 800;
+  line-height: 0.95;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.greeting span {
+  display: inline-block;
+}
+
+.greeting span:first-child {
+  transform: translateX(calc(-1 * var(--shift)));
+}
+
+.greeting span:last-child {
+  background: var(--gradient);
+  background-clip: text;
+  color: transparent;
+  transform: translateX(var(--shift));
+}
+
+.character {
+  position: relative;
+  width: min(100%, 46svh);
+  margin-inline: auto;
+  margin-bottom: var(--touch-target); /* room for the pause button */
+}
+
+.text {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.statement {
+  max-width: 13em;
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--size-heading);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.availability {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-12) var(--space-32);
+  border-radius: var(--radius);
+  background: var(--gradient);
+  color: var(--bg);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 150ms;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}
+
+/* Upright tablets: the text and the button share the row below the character. */
+@media (min-width: 768px) {
+  .pinned {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .greeting,
+  .character {
+    grid-column: 1 / -1;
+  }
+
+  .greeting {
+    justify-self: center;
+  }
+
+  .character {
+    width: min(100%, 56svh);
+  }
+}
+
+/* Wide screens have room for the text beside the character. */
+@media (min-width: 768px) and (min-aspect-ratio: 5 / 4) {
+  .pinned {
+    grid-template: auto 1fr / 1fr 1fr;
+    align-content: stretch;
+    gap: 0;
+    padding-bottom: var(--space-64);
+  }
+
+  /* Wide names may run past the columns, so keep them centered on the page. */
+  .greeting {
+    grid-area: 1 / 1 / 2 / -1;
+    justify-self: center;
+  }
+
+  /* The hair overlaps the bottom of the greeting. Text sits in the corners below. */
+  .character {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: end;
+    /* The height left over, so the pause button below always fits on the screen */
+    width: min(88vw, 100svh - var(--header-height) - var(--space-16) - var(--space-64) - var(--size-display) * 0.45);
+    margin-block: calc(var(--size-display) * -0.5) 0;
+    transform: translateY(calc(var(--progress, 0) * 8svh)) scale(calc(1 + var(--progress, 0) * 0.15));
+  }
+
+  .text {
+    grid-area: 2 / 1;
+    align-self: end;
+  }
+
+  .action {
+    grid-area: 2 / 2;
+    align-self: end;
+    justify-self: end;
+  }
+
+  .text,
+  .action {
+    position: relative;
+    z-index: 1;
+    opacity: calc(1 - var(--progress, 0) * 2.5);
+  }
+
+  .action:focus-within {
+    opacity: 1;
+  }
+}
+
+/* Pinning needs enough height for the whole intro, and is skipped for reduced motion. */
+@media (min-height: 780px) and (prefers-reduced-motion: no-preference),
+  (min-height: 600px) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
+  .intro {
+    height: 170svh;
+  }
+
+  .pinned {
+    position: sticky;
+    top: 0;
+  }
+}

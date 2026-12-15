@@ -1,0 +1,53 @@
+/* Values come from docs/03-design.md. Change them there first. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0c1424;
+  --surface: #141e35;
+  --text: #eef4fc;
+  --muted: #a0b2cf;
+  --border: #283854;
+  --accent: #6fe5ec;
+
+  /* 3D objects, and the panels behind them. Taken from the character artwork. */
+  --clay-mist: #dfeaf8;
+  --clay-violet: #9b72f0;
+  --clay-blue: #4b8ff2;
+  --clay-teal: #4fdde4;
+  --clay-ink: #1b2542;
+
+  --gradient: linear-gradient(100deg in oklab, var(--clay-teal), var(--clay-blue) 50%, var(--clay-violet));
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  --size-display: 16vw;
+  --size-title: clamp(40px, 7vw, 96px);
+  --size-statement: clamp(36px, 5.5vw, 64px);
+  --size-lead: clamp(24px, 3.2vw, 44px);
+  --size-heading: clamp(28px, 3vw, 36px);
+  --size-body: clamp(17px, 1.25vw, 18px);
+  --size-small: 15px;
+  --size-logo: 24px;
+
+  --content-width: 1280px;
+  --text-width: 60ch;
+  --page-margin: 20px;
+  --header-height: 64px;
+  --touch-target: 44px;
+  --radius: 32px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --size-display: min(15vw, 28svh, 288px);
+    --page-margin: 32px;
+  }
+}

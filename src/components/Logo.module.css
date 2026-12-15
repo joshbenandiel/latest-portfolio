@@ -1,0 +1,64 @@
+.logo {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-rows: 100%;
+  height: var(--space-32);
+}
+
+.logo img {
+  grid-area: 1 / 1;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* The gaps beside the letter are 29% and 70% of the way across. The glow fades out there, so no cut shows. */
+.letter {
+  mask: linear-gradient(90deg, transparent 28.4%, black 30.4%, black 68.2%, transparent 71.5%);
+}
+
+.open {
+  mask: linear-gradient(90deg, black 28%, transparent 30%);
+}
+
+.close {
+  mask: linear-gradient(90deg, transparent 69.5%, black 71.8%);
+}
+/* The brackets open and close now and then, and stay open on hover and focus. */
+.open,
+.close {
+  --away: 3px;
+
+  transition: transform 150ms;
+  animation: open 4s ease-in-out infinite;
+}
+
+.open {
+  --away: -3px;
+}
+
+a:hover .open,
+a:hover .close,
+a:focus-visible .open,
+a:focus-visible .close {
+  transform: translateX(var(--away));
+}
+
+@keyframes open {
+  0%,
+  70%,
+  100% {
+    translate: 0;
+  }
+
+  80%,
+  88% {
+    translate: var(--away);
+  }
+}
+
+@media (min-width: 768px) {
+  .logo {
+    height: var(--touch-target);
+  }
+}

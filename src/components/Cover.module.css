@@ -1,0 +1,28 @@
+.cover {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  border-radius: var(--space-24);
+  overflow: hidden;
+}
+
+.cover[data-panel="violet"] {
+  background: linear-gradient(135deg in oklab, var(--clay-violet), color-mix(in oklab, var(--clay-violet), var(--clay-teal) 75%));
+}
+
+.cover[data-panel="blue"] {
+  background: linear-gradient(135deg in oklab, var(--clay-blue), color-mix(in oklab, var(--clay-blue), var(--clay-violet) 60%));
+}
+
+.cover[data-panel="teal"] {
+  background: linear-gradient(225deg in oklab, var(--clay-teal), color-mix(in oklab, var(--clay-teal), var(--clay-violet) 75%));
+}
+
+.art {
+  min-height: 0;
+  transition: transform 300ms ease-out;
+}
+
+article:hover > .cover .art {
+  transform: scale(1.06) rotate(-3deg);
+}
