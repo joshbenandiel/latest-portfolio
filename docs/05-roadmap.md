@@ -26,13 +26,10 @@ Exception: the pages in phase 3 were designed and built with placeholder text be
 
 ## Phase 3: Pages
 
-- [ ] Project page, using the first real project
 - [ ] Home page
 - [x] Choose the character artwork and animate it
 - [ ] Remaining projects
 - [ ] 404 page
-
-The project page comes first because it is the hardest to get right and carries the most weight with the primary audience.
 
 **Done when:** every page works with real content at 360px, 768px and 1440px.
 

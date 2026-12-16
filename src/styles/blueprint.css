@@ -26,24 +26,19 @@
   }
 }
 
-/* The boxes around every piece of text */
+/* The boxes around every piece of text. Dashed lines take four times as much work to draw while scrolling. */
 :root[data-blueprint] :is(main, footer) :is(h1, h2, h3, p, li, dd, textarea) {
-  outline: 1px dashed color-mix(in oklab, var(--accent) 30%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 :root[data-blueprint] :is(main, footer) :focus-visible {
   outline: 2px solid var(--accent);
 }
 
-/* Drawings instead of pictures. The floating shapes are already made of lines. */
-:root[data-blueprint] :is(main, footer) img:not([aria-hidden] img) {
-  filter: url("#blueprint-lines");
-}
-
 /* The colored panels behind the project pictures */
 :root[data-blueprint] [data-panel] {
   background: none;
-  outline: 1px dashed var(--border);
+  outline: 1px solid var(--border);
 }
 
 /* The new page is uncovered from the top, right behind the line of light. */

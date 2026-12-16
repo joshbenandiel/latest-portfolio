@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { type CSSProperties, useRef } from "react";
-import { ROUTE, SECTION_ID } from "@/constants/routes";
+import { SECTION_ID } from "@/constants/routes";
 import { WORK } from "@/constants/text";
 import { BlueprintPart } from "@/constants/blueprint";
 import { type Project, projects } from "@/content/projects";
@@ -14,10 +13,13 @@ import { BlueprintTag } from "./BlueprintTag";
 export function Projects() {
   return (
     <section id={SECTION_ID.projects} className={`container ${styles.section}`} aria-labelledby="projects-title">
-      <h2 id="projects-title">{WORK.title}</h2>
+      <div className={styles.heading}>
+        <h2 id="projects-title">{WORK.title}</h2>
+        <p>{WORK.note}</p>
+      </div>
       <ul className={styles.stack}>
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
+          <ProjectCard key={project.title} project={project} index={index} />
         ))}
       </ul>
     </section>
@@ -29,31 +31,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const card = useRef<HTMLLIElement>(null);
   useScrollProgress(card, coveredByNext);
 
-  // Tabbing back to a card that is covered by the next one scrolls it into view.
-  const reveal = () => {
-    const item = card.current;
-    const list = item?.parentElement;
-    const next = item?.nextElementSibling;
-    if (!item || !list || !next) return;
-    if (next.getBoundingClientRect().top >= item.getBoundingClientRect().bottom) return;
-    const gap = Number.parseFloat(getComputedStyle(list).rowGap) || 0;
-    const offset = [...list.children]
-      .slice(0, index)
-      .reduce((total, child) => total + child.getBoundingClientRect().height + gap, 0);
-    const stickyTop = Number.parseFloat(getComputedStyle(item).top) || 0;
-    window.scrollTo({ top: list.getBoundingClientRect().top + window.scrollY + offset - stickyTop });
-  };
-
   return (
     <li ref={card} className={styles.item} style={{ "--index": index } as CSSProperties}>
       <article className={styles.card}>
         <BlueprintTag part={BlueprintPart.ProjectCard} />
         <div className={styles.details}>
-          <h3 className={styles.title}>
-            <Link href={ROUTE.project(project.slug)} onFocus={reveal}>
-              {project.title}
-            </Link>
-          </h3>
+          <h3 className={styles.title}>{project.title}</h3>
           <p>{project.summary}</p>
           <dl className={styles.facts}>
             <div>
@@ -66,7 +49,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
             <div>
               <dt>{WORK.stack}</dt>
-              <dd>{project.stack.map(({ name }) => name).join(", ")}</dd>
+              <dd>{project.stack.join(", ")}</dd>
             </div>
           </dl>
         </div>

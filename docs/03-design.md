@@ -10,7 +10,6 @@
 
 ```text
 /                    Home
-/projects/[slug]     One page per project
 /resume.pdf          Resume
 /404                 Not found
 ```
@@ -26,17 +25,9 @@
 | About | Statement, skills, recent experience | Words brighten as you read |
 | Contact | Message, email, GitHub, LinkedIn, and a two-tap form (kind of work, web or mobile) that writes a message the visitor can edit. Also closes every other page. | The panel grows into place and the 3D envelope turns to face the visitor (from 768px) |
 
-## Project page, in order
-
-1. Title, one-line summary, role, platforms
-2. Illustration, with a note that it is not a screenshot
-3. What I built, as a short list
-4. Stack: each tool and what it was used for
-5. Link to the next project
-
 ## Color
 
-All colors come from the character artwork. The site is always dark: deep navy with a soft teal glow on the left and a violet glow on the right. The main gradient runs teal, blue, violet, the same way as the light in the artwork. It appears only on the logo, the name in the greeting, the contact button, and in the contact section on the title, the progress bar and the send button. Cyan is for links, hover and keyboard focus only. Header and project links are white until hovered.
+All colors come from the character artwork. The site is always dark: deep navy with a soft teal glow on the left and a violet glow on the right. The main gradient runs teal, blue, violet, the same way as the light in the artwork. It appears only on the logo, the name in the greeting, the contact button, and in the contact section on the title, the progress bar and the send button. Cyan is for links, hover and keyboard focus only. Header links are white until hovered.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -108,7 +99,7 @@ Both fonts are open source and served from our own site. Body text is at most 60
 
 ## Blueprint mode
 
-- The switch turns the finished page into a blueprint: a grid, outlined titles, dashed boxes around text, and pictures, 3D objects and the character drawn as lines. A line of light sweeps down the screen while it changes. With reduced motion, or in browsers without view transitions, it changes at once.
+- The switch turns the finished page into a blueprint: a grid, outlined titles, thin boxes around text, and pictures, 3D objects and the character drawn as lines. A line of light sweeps down the screen while it changes. With reduced motion, or in browsers without view transitions, it changes at once.
 - Each main part gets a label with its component name and real size. Picking a label opens a panel with a short explanation, the tools, the measurements and a few lines of its code, with a link to the file on GitHub.
 - A hint says how to open a tag, and the tags pulse softly, until the visitor opens one.
 - The panel closes with its button, with Escape, or when its part scrolls out of view.
@@ -117,7 +108,8 @@ Both fonts are open source and served from our own site. Body text is at most 60
 ## Generated images
 
 - The project pictures (`store.webp`, `social.webp`, `games.webp` and `property.webp`) are drawn in `docs/art/covers.html`, as 1200 by 1200 images with a transparent background. They show invented app screens in the site colors, with no real brands.
-- The share pictures (`public/social/`) are drawn in `docs/art/social.html`, as 1200 by 630 images: one for the home page with the character, and one per project with its cover. A new project needs one too.
+- The share picture (`public/social/home.jpg`) is drawn in `docs/art/social.html`, as a 1200 by 630 image with the character.
+- The line drawings in `public/art/lines/` are the pictures from `public/art/` with only their edges kept, in the accent color. Blueprint mode shows them.
 - The tab icon (`src/app/icon.png`) and the phone home screen icon (`src/app/apple-icon.png`) show the logo on the page background.
 - The images in `public/art/`, `public/social/` and the icons in `src/app/` do not update by themselves. Render them again whenever an object, the character or their colors change.
 - Live scenes stop drawing when scrolled out of view.

@@ -4,6 +4,15 @@
   padding-block: var(--space-96);
 }
 
+.heading {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.heading p {
+  color: var(--muted);
+}
+
 .stack {
   display: grid;
   gap: var(--space-24);
@@ -28,34 +37,6 @@
 
 .title {
   font-size: var(--size-statement);
-}
-
-.title a {
-  color: var(--text);
-  text-decoration: none;
-  transition: color 150ms;
-}
-
-/* The whole card is clickable. */
-.title a::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  border-radius: var(--radius);
-  content: "";
-}
-
-.title a:focus-visible {
-  outline: none;
-}
-
-.title a:focus-visible::after {
-  outline: 2px solid var(--accent);
-  outline-offset: var(--space-4);
-}
-
-.card:hover .title a {
-  color: var(--accent);
 }
 
 .facts {

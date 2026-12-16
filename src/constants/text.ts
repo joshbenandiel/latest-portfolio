@@ -16,11 +16,9 @@ export const SITE = {
   firstName: "Josh",
 } as const;
 
-/** Describes the pictures shown when a page is shared. */
-export const SHARE = {
-  home: "Josh Jacinto, frontend developer for web and mobile apps, drawn as an anime character typing on a glowing keyboard",
-  project: (title: string, platforms: string) => `${title} by Josh Jacinto. ${platforms}.`,
-} as const;
+/** Describes the picture shown when the site is shared. */
+export const SHARE =
+  "Josh Jacinto, frontend developer for web and mobile apps, drawn as an anime character typing on a glowing keyboard";
 
 export const NAV = {
   skipLink: "Skip to content",
@@ -90,15 +88,12 @@ export const BLUEPRINT = {
       about: "Two taps write an email for you. The site stores and sends nothing, so it needs no server.",
       tools: ["React", "TypeScript"],
     },
-    ProjectPage: {
-      about: "One template makes every project page. They are built ahead of time as plain HTML, so they open quickly.",
-      tools: ["Next.js", "React", "TypeScript"],
-    },
   },
 } as const;
 
 export const WORK = {
   title: "Selected projects",
+  note: "The pictures are illustrations of each kind of app, not screenshots.",
   role: "Role",
   platforms: "Platforms",
   stack: "Stack",
@@ -234,15 +229,6 @@ export const CONTACT_FORM = {
   copyFailed: "Copying didn’t work. Please use Open email.",
   back: "Back",
 } as const;
-export const PROJECT_PAGE = {
-  role: "Role",
-  platforms: "Platforms",
-  coverNote: "An illustration of this kind of app, not a screenshot.",
-  built: "What I built",
-  stack: "Stack, and what I used it for",
-  next: "Next project",
-} as const;
-
 export const NOT_FOUND = {
   title: "Page not found",
   message: "This page doesn’t exist, or it has moved.",

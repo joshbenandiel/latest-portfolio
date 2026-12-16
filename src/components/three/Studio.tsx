@@ -28,19 +28,22 @@ export function StudioLights() {
 
 /** Draws the whole scene as a wireframe in blueprint mode. */
 function useWireframe(color: string) {
-  const { scene, invalidate } = useThree();
+  const { gl, scene, invalidate } = useThree();
   const { on } = useBlueprint();
   useLayoutEffect(() => {
     if (!on) return;
     const wires = new MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.14, depthWrite: false });
     scene.overrideMaterial = wires;
+    // Wires have no shadows, so working them out would be wasted.
+    gl.shadowMap.enabled = false;
     invalidate();
     return () => {
       scene.overrideMaterial = null;
+      gl.shadowMap.enabled = true;
       wires.dispose();
       invalidate();
     };
-  }, [on, color, scene, invalidate]);
+  }, [on, color, gl, scene, invalidate]);
 }
 
 /** Reads design tokens such as --clay-violet, because WebGL cannot use CSS variables. */

@@ -7,8 +7,5 @@ export const dynamic = "force-static";
 const absolute = (path: string) => new URL(path, SITE_URL).href;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: absolute(ROUTE.home), images: [absolute(SHARE_IMAGE.home)] },
-    ...projects.map(({ slug, cover }) => ({ url: absolute(ROUTE.project(slug)), images: [absolute(cover)] })),
-  ];
+  return [{ url: absolute(ROUTE.home), images: [SHARE_IMAGE, ...projects.map(({ cover }) => cover)].map(absolute) }];
 }

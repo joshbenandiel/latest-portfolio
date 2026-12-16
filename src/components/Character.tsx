@@ -1,7 +1,7 @@
 "use client";
 
 import { type RefObject, useCallback, useRef, useState } from "react";
-import { ART } from "@/constants/routes";
+import { ART, lineArt } from "@/constants/routes";
 import { CHARACTER, SPEECH } from "@/constants/text";
 import { MEDIA } from "@/constants/media";
 import { useLive3D } from "@/hooks/useLive3D";
@@ -38,7 +38,7 @@ export function Character({ excited, progress }: Props) {
   return (
     <div ref={container} className={styles.character}>
       <div className={styles.stage} role="img" aria-label={CHARACTER.description}>
-        {!showScene && <img className={styles.still} src={ART.character} width={800} height={800} alt="" />}
+        {!showScene && <img className={styles.still} src={blueprint ? lineArt(ART.character) : ART.character} width={800} height={800} alt="" />}
         {animated && (
           <div className={styles.scene}>
             <CharacterCanvas

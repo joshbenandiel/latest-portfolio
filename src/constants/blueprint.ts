@@ -7,7 +7,6 @@ export enum BlueprintPart {
   About = "About",
   LetterStory = "LetterStory",
   ContactForm = "ContactForm",
-  ProjectPage = "ProjectPage",
 }
 
 /** A few real lines of a source file. The build fails if the first line is not there exactly once. */
@@ -25,5 +24,4 @@ export const BLUEPRINT_SOURCE: Record<BlueprintPart, Excerpt> = {
   [BlueprintPart.About]: { file: "src/components/About.module.css", from: "/* Words go from muted", lines: 5 },
   [BlueprintPart.LetterStory]: { file: "src/components/three/LetterStory.tsx", from: "// Open the flap before", lines: 5 },
   [BlueprintPart.ContactForm]: { file: "src/components/ContactForm.tsx", from: "const pick = (choice", lines: 6 },
-  [BlueprintPart.ProjectPage]: { file: "src/app/projects/[slug]/page.tsx", from: "export const dynamicParams", lines: 5 },
 };

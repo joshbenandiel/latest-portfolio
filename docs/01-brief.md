@@ -9,8 +9,8 @@ Get the right person to contact me after a short visit. Every page either helps 
 | Visitor | What they need | Where they get it |
 | --- | --- | --- |
 | Recruiter | Role, skills, location and resume, within seconds | Home page, resume link |
-| Hiring manager or senior engineer | Which tools I used, and for what | Project pages |
-| Potential client | Confidence that I can build their kind of product | Project pages, contact |
+| Hiring manager or senior engineer | Which tools I used | Project cards, blueprint mode |
+| Potential client | Confidence that I can build their kind of product | Project cards, contact |
 
 The primary audience is **anyone who needs a frontend developer now**, as an employer or a client. When two needs conflict, theirs wins.
 
@@ -27,7 +27,7 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 **Included**
 
 - Home page: introduction with one animated character, selected projects, how I work, short about section, contact
-- One page per featured project, four in total
+- Four featured projects, as cards on the home page. Their separate pages were removed on 16 December 2026, so that the site is one page
 - Contact form with two questions to tap. It writes a message that can be edited, and opens the visitor's email app. It needs no backend. Added on 16 December 2026
 - Blueprint mode: a switch that turns the page into a blueprint and shows the real code behind each part. It proves the skill instead of claiming it. Added on 16 December 2026
 - Downloadable resume (PDF)
@@ -45,7 +45,7 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 ## Success criteria
 
 - A person who has never met me can say what I do after ten seconds on the home page. Test with three people.
-- Every featured project shows what was built, and what each tool was used for.
+- Every featured project shows what kind of product it is, and the tools used.
 - The site meets the quality targets in [04-technical.md](04-technical.md#quality-targets).
 - After launch: at least one genuine enquiry or interview that mentions the site.
 

@@ -54,7 +54,7 @@ The projects show the stack. They describe the kind of product and do not name t
 | Betting games | RNG Race, Interactive Tennis and Live Horse Racing, made at Sovrun, plus marketing websites |
 | Property listings | Property website and app work from the resume notes |
 
-The pictures are illustrations with invented screens, and each project page says so. Their source is `docs/art/covers.html`. Use real screenshots only with permission.
+The pictures are illustrations with invented screens, and the projects section says so. Their source is `docs/art/covers.html`. Use real screenshots only with permission.
 
 Optional, and useful to clients: one true result per project, with a number if there is one.
 ## About

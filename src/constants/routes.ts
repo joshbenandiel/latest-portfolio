@@ -16,14 +16,10 @@ export const ROUTE = {
   projects: `/#${SECTION_ID.projects}`,
   about: `/#${SECTION_ID.about}`,
   contact: `/#${SECTION_ID.contact}`,
-  project: (slug: string) => `/projects/${slug}`,
 } as const;
 
-/** Pictures shown when a page is shared, 1200 by 630. Drawn in docs/art/social.html. */
-export const SHARE_IMAGE = {
-  home: "/social/home.jpg",
-  project: (slug: string) => `/social/${slug}.jpg`,
-} as const;
+/** The picture shown when the site is shared, 1200 by 630. Drawn in docs/art/social.html. */
+export const SHARE_IMAGE = "/social/home.jpg";
 
 /** Ways to reach the owner. These are public. */
 export const CONTACT_LINK = {
@@ -33,6 +29,9 @@ export const CONTACT_LINK = {
   source: "https://github.com/joshbenandiel/latest-portfolio/blob/main",
   linkedin: "https://www.linkedin.com/in/joshua-jacinto-b357541b2/",
 } as const;
+
+/** The same picture as a line drawing on a transparent background, for blueprint mode. */
+export const lineArt = (src: string) => src.replace("/art/", "/art/lines/");
 
 /** Files in public/. */
 export const ART = {

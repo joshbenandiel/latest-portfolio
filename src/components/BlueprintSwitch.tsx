@@ -19,22 +19,6 @@ export function BlueprintSwitch() {
       {/* Named here, because CSS Modules would rename it */}
       <span className={styles.line} style={{ viewTransitionName: "blueprint-line" }} aria-hidden="true" />
       {on && <BlueprintPanel />}
-      {on && (
-        <svg className={styles.filters} aria-hidden="true">
-          {/* Keeps only the edges of a picture, in the accent color */}
-          <filter id="blueprint-lines" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-            <feFlood floodColor="var(--bg)" result="paper" />
-            <feMerge>
-              <feMergeNode in="paper" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-            <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" />
-            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.4 1.4 1.4 0 -0.12" result="edges" />
-            <feFlood floodColor="var(--accent)" />
-            <feComposite operator="in" in2="edges" />
-          </filter>
-        </svg>
-      )}
     </>
   );
 }

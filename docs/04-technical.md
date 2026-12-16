@@ -24,7 +24,7 @@ portfolio/
   docs/                 Planning documents
   public/               art/: character artwork, still images of the 3D objects; resume.pdf, social image (to be added)
   src/
-    app/                Layout, home page, projects/[slug], not-found
+    app/                Layout, home page, not-found
     components/         One file per section, plus Header, Character, Holograms and Cover
     components/character/  The shader that animates the illustration
     components/three/   3D scenes, objects and lighting
@@ -64,10 +64,9 @@ The type is in `src/content/projects.ts`. The build fails if a field is missing.
 
 | Field | Type |
 | --- | --- |
-| `slug`, `title`, `role`, `platforms` | text |
+| `title`, `role`, `platforms` | text |
 | `summary` | text, 160 characters at most |
-| `built` | list of text |
-| `stack` | list of tool names, each with what it was used for |
+| `stack` | list of tool names |
 | `cover`, `coverAlt` | image path, and a description of it |
 | `panel` | color behind the image |
 
@@ -98,13 +97,14 @@ Measure the first five on the production build, not the development server.
 - The code is read from the source files during the build (`src/app/blueprint.json/route.ts`), so it is always the real code. If the first line of an excerpt changes, the build fails and says which one.
 - To add a part: add it to `BlueprintPart`, give it a source and texts, and put `<BlueprintTag>` inside a positioned element.
 - The panel and the code are only downloaded when the mode is switched on.
+- Keep it light: the pictures are drawn as lines ahead of time, and nothing in this mode animates anything but position, size and opacity.
 - Links go to the `main` branch on GitHub, so the repository must stay public.
 
 ## Search and sharing
 
 - A unique title and description on every page
 - Canonical URL, sitemap and `robots.txt`
-- Social preview image, 1200 by 630, for the home page and each project (`src/lib/metadata.ts`)
+- Social preview image, 1200 by 630 (`src/app/page.tsx`)
 - `Person` structured data on the home page (`src/components/OwnerData.tsx`)
 - The public address is `SITE_URL` in `src/constants/routes.ts`. Change it there if the site moves to another domain
 
@@ -119,7 +119,7 @@ Measure the first five on the production build, not the development server.
 1. Type and content check
 2. Production build
 3. Broken link check
-4. Automated accessibility check on the home page and one project page
+4. Automated accessibility check on the home page
 
 GitHub Actions runs these on every pull request. A failed check blocks the merge.
 

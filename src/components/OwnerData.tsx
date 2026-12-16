@@ -16,7 +16,7 @@ const DATA = {
     jobTitle: SITE.jobTitle,
     description: SITE.description,
     url: absolute(ROUTE.home),
-    image: absolute(SHARE_IMAGE.home),
+    image: absolute(SHARE_IMAGE),
     worksFor: { "@type": "Organization", name: SITE.employer },
     knowsAbout: ABOUT.skills[0].items,
     sameAs: [CONTACT_LINK.github, CONTACT_LINK.linkedin],
