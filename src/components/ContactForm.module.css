@@ -1,12 +1,44 @@
 .form {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr auto;
   gap: var(--space-24);
   min-width: 0;
   padding: var(--space-24);
+  border: 1px solid var(--border);
   border-radius: var(--space-24);
-  background: var(--bg);
-  color: var(--text);
+  background: color-mix(in oklab, var(--bg) 75%, transparent);
+}
+
+.progress {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.progress span {
+  flex: 1;
+  height: var(--space-4);
+  border-radius: var(--space-4);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms ease-out;
+}
+
+.progress span[data-current="true"]::before {
+  transform: scaleX(0.5);
+}
+
+.progress span[data-done="true"]::before {
+  transform: none;
 }
 
 .step {
@@ -30,8 +62,8 @@
 }
 
 .choices {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: var(--space-12);
 }
 
@@ -57,15 +89,40 @@
 }
 
 .choices button {
-  padding: var(--space-8) var(--space-24);
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: var(--space-64);
+  padding: var(--space-12) var(--space-16);
   border: 1px solid var(--muted);
-  border-radius: var(--radius);
+  border-radius: var(--space-16);
+  background: var(--surface);
+  text-align: left;
+}
+
+/* An arrow */
+.choices button::after {
+  content: "";
+  flex: none;
+  width: var(--space-8);
+  height: var(--space-8);
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+  transition: translate 150ms;
 }
 
 .choices button:hover,
 .plain:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.choices button:hover {
+  transform: translateY(calc(var(--space-4) * -1));
+}
+
+.choices button:hover::after {
+  translate: var(--space-4);
 }
 
 .choices button[aria-pressed="true"] {
@@ -131,7 +188,7 @@
 
 @media (min-width: 768px) {
   .form {
-    min-height: 320px;
+    min-height: 480px;
     padding: var(--space-32);
   }
 }

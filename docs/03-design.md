@@ -24,7 +24,7 @@
 | Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
 | How I work | Design, Build, Launch | One 3D app screen changes as you scroll: a design being arranged, then lines of code, then the finished website and phone app (from 768px) |
 | About | Statement, skills, recent experience | Words brighten as you read |
-| Contact | Message, email, GitHub, LinkedIn, and a two-tap form (kind of work, web or mobile) that writes a message the visitor can edit. Also closes every other page. | The panel grows into place |
+| Contact | Message, email, GitHub, LinkedIn, and a two-tap form (kind of work, web or mobile) that writes a message the visitor can edit. Also closes every other page. | The panel grows into place and the 3D envelope turns to face the visitor (from 768px) |
 
 ## Project page, in order
 
@@ -36,7 +36,7 @@
 
 ## Color
 
-All colors come from the character artwork. The site is always dark: deep navy with a soft teal glow on the left and a violet glow on the right. The main gradient runs teal, blue, violet, the same way as the light in the artwork. It appears only on the logo, the name in the greeting, the contact button and the contact panel. Cyan is for links, hover and keyboard focus only. Header and project links are white until hovered.
+All colors come from the character artwork. The site is always dark: deep navy with a soft teal glow on the left and a violet glow on the right. The main gradient runs teal, blue, violet, the same way as the light in the artwork. It appears only on the logo, the name in the greeting, the contact button, and in the contact section on the title, the progress bar and the send button. Cyan is for links, hover and keyboard focus only. Header and project links are white until hovered.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ All colors come from the character artwork. The site is always dark: deep navy w
 | `muted` | `#A0B2CF` | Secondary text |
 | `border` | `#283854` | Decorative dividers |
 | `accent` | `#6FE5EC` | Links, hover, focus |
-| `gradient` | `clay-teal`, `clay-blue`, `clay-violet` | Name, contact button, contact panel |
+| `gradient` | `clay-teal`, `clay-blue`, `clay-violet` | Name, contact button, contact title, progress bar and send button |
 
 Colors for 3D objects and the panels behind them. The teal and violet also color the character's key lights and sparks.
 
@@ -102,7 +102,8 @@ Both fonts are open source and served from our own site. Body text is at most 60
 ## 3D objects
 
 - Everything is built in code, with smooth shapes, soft light and no outlines. The edges are lit in teal and violet.
-- From 768px, the objects are live 3D. They sway, and the envelope has a moving seal. The app screen in "How I work" is built from eight blocks that fly between their places in the design, the code and the finished app (`src/components/three/ScreenStory.tsx`).
+- From 768px, the objects are live 3D. They sway. The app screen in "How I work" is built from eight blocks that fly between their places in the design, the code and the finished app (`src/components/three/ScreenStory.tsx`).
+- The envelope in the contact section follows the form (`src/components/three/LetterStory.tsx`). It starts closed, opens after the first answer, and its letter is written as questions are answered. Opening the email closes it and sends it flying, then a new one takes its place. A chat bubble, a website and a phone circle it, and the scene leans toward the mouse. It is decoration: the form says everything in text.
 - Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
 
 ## Generated images

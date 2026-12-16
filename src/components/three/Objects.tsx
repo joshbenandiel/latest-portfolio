@@ -26,7 +26,7 @@ export function Block({ size, at, turn, color, radius = 0.06 }: BlockProps) {
   );
 }
 
-function Ball({ radius, at, color }: { radius: number; at: Triple; color: Clay }) {
+export function Ball({ radius, at, color }: { radius: number; at: Triple; color: Clay }) {
   return (
     <mesh position={at} castShadow receiveShadow>
       <sphereGeometry args={[radius, 32, 32]} />
@@ -48,7 +48,7 @@ export function Stick({ length, radius, at, angle, color }: StickProps) {
 
 const BEVEL = { bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 6 };
 
-function Extruded({ shape, depth, color }: { shape: Shape; depth: number; color: Clay }) {
+export function Extruded({ shape, depth, color }: { shape: Shape; depth: number; color: Clay }) {
   return (
     <mesh castShadow receiveShadow>
       <extrudeGeometry args={[shape, { depth, ...BEVEL }]} />
@@ -57,7 +57,7 @@ function Extruded({ shape, depth, color }: { shape: Shape; depth: number; color:
   );
 }
 
-function polygon(points: [number, number][]) {
+export function polygon(points: [number, number][]) {
   return new Shape(points.map(([x, y]) => new Vector2(x, y)));
 }
 
@@ -136,32 +136,6 @@ export function Rocket() {
             <coneGeometry args={[0.27, 0.75, 32]} />
             <Material color="teal" />
           </mesh>
-        </Moving>
-      </group>
-    </group>
-  );
-}
-
-const FLAP = polygon([
-  [-1.35, 0.85],
-  [1.35, 0.85],
-  [0, -0.2],
-]);
-
-function pulse(seal: Group, time: number) {
-  seal.scale.setScalar(1 + Math.sin(time * 2.4) * 0.12);
-}
-
-export function Envelope() {
-  return (
-    <group>
-      <Block size={[2.9, 1.95, 0.3]} color="blue" radius={0.13} />
-      <group position={[0, 0, 0.13]}>
-        <Extruded shape={FLAP} depth={0.06} color="ink" />
-      </group>
-      <group position={[0, -0.12, 0.22]}>
-        <Moving pose={pulse}>
-          <Ball radius={0.27} at={[0, 0, 0]} color="violet" />
         </Moving>
       </group>
     </group>

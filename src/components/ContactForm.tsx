@@ -13,11 +13,18 @@ enum Copy {
   Failed = "failed",
 }
 
+type Props = {
+  /** Called with the new step: one per question, then the finished message. */
+  onStep: (step: number) => void;
+  /** Called when the visitor opens the message in their email app. */
+  onSend: () => void;
+};
+
 /**
  * Two taps write a message, which the visitor can change before it opens in
  * their own email app. Nothing is stored or sent by the site.
  */
-export function ContactForm() {
+export function ContactForm({ onStep, onSend }: Props) {
   const id = useId();
   const [step, setStep] = useState(0);
   /** The picked choice of each step. */
@@ -37,6 +44,7 @@ export function ContactForm() {
     moved.current = true;
     setCopy(Copy.Idle);
     setStep(next);
+    onStep(next);
   };
   const pick = (choice: number) => {
     // A new answer needs a new message. The same answer keeps their changes.
@@ -62,6 +70,11 @@ export function ContactForm() {
 
   return (
     <div className={styles.form}>
+      <div className={styles.progress} aria-hidden="true">
+        {STEPS.map(({ text }, index) => (
+          <span key={text} data-done={index < step} data-current={index === step} />
+        ))}
+      </div>
       <div key={step} className={styles.step}>
         <h3 ref={heading} id={`${id}-title`} tabIndex={-1}>
           {current ? current.text : CONTACT_FORM.ready}
@@ -91,7 +104,7 @@ export function ContactForm() {
               />
             </div>
             <div className={styles.actions}>
-              <a className={styles.send} href={href}>
+              <a className={styles.send} href={href} onClick={onSend}>
                 {CONTACT_FORM.send}
               </a>
               <button type="button" className={styles.plain} onClick={copyMessage}>
