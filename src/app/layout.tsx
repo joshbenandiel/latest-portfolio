@@ -7,6 +7,7 @@ import { SECTION_ID, SITE_URL } from "@/constants/routes";
 import { NAV, SITE } from "@/constants/text";
 import "@/styles/tokens.css";
 import "@/styles/global.css";
+import "@/styles/blueprint.css";
 
 // Downloaded at build time and served from our own site.
 const heading = Bricolage_Grotesque({

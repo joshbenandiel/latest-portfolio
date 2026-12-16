@@ -1,0 +1,87 @@
+/* Blueprint mode: the finished page as a blueprint. Switched on by hooks/useBlueprint.ts. */
+:root[data-blueprint] {
+  --gradient: linear-gradient(var(--accent), var(--accent));
+  --surface: color-mix(in oklab, var(--clay-blue) 10%, var(--bg));
+  --border: color-mix(in oklab, var(--accent) 45%, var(--bg));
+  --grid: color-mix(in oklab, var(--clay-blue) 16%, transparent);
+}
+
+:root[data-blueprint] body::before {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / var(--space-32) var(--space-32),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / var(--space-32) var(--space-32);
+}
+
+/* Titles as outlines. The fill hides where the strokes of a letter cross. */
+:root[data-blueprint] :is(main, footer) :is(h1, h1 span, h2) {
+  background: none;
+  color: var(--bg);
+  -webkit-text-stroke: 2px var(--accent);
+  paint-order: stroke fill;
+}
+
+@media (min-width: 768px) {
+  :root[data-blueprint] :is(main, footer) :is(h1, h1 span, h2) {
+    -webkit-text-stroke-width: 3px;
+  }
+}
+
+/* The boxes around every piece of text */
+:root[data-blueprint] :is(main, footer) :is(h1, h2, h3, p, li, dd, textarea) {
+  outline: 1px dashed color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+:root[data-blueprint] :is(main, footer) :focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Drawings instead of pictures. The floating shapes are already made of lines. */
+:root[data-blueprint] :is(main, footer) img:not([aria-hidden] img) {
+  filter: url("#blueprint-lines");
+}
+
+/* The colored panels behind the project pictures */
+:root[data-blueprint] [data-panel] {
+  background: none;
+  outline: 1px dashed var(--border);
+}
+
+/* The new page is uncovered from the top, right behind the line of light. */
+:root[data-blueprint-sweep]::view-transition-group(root),
+:root[data-blueprint-sweep]::view-transition-old(root),
+:root[data-blueprint-sweep]::view-transition-new(blueprint-line) {
+  animation: none;
+}
+
+:root[data-blueprint-sweep]::view-transition-new(root) {
+  animation: blueprint-uncover 1s linear both;
+  mix-blend-mode: normal;
+}
+
+:root[data-blueprint-sweep]::view-transition-group(blueprint-line) {
+  animation: blueprint-line 1s linear both;
+}
+
+:root[data-blueprint-sweep]::view-transition-old(blueprint-line) {
+  display: none;
+}
+
+@keyframes blueprint-uncover {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes blueprint-line {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: translateY(100vh);
+  }
+}

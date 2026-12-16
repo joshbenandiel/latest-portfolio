@@ -19,7 +19,7 @@
 
 | Section | Contents | Scroll effect |
 | --- | --- | --- |
-| Header | Logo and name, links to Projects, About and Contact, resume | Stays at the top |
+| Header | Logo and name, links to Projects, About and Contact, resume, blueprint switch (on phones the switch floats at the bottom right) | Stays at the top |
 | Introduction | Large greeting with your name, animated character, one-sentence statement, availability, contact button | The greeting splits apart, the character looks from side to side, and the floating shapes glide apart |
 | Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
 | How I work | Design, Build, Launch | One 3D app screen changes as you scroll: a design being arranged, then lines of code, then the finished website and phone app (from 768px) |
@@ -105,6 +105,13 @@ Both fonts are open source and served from our own site. Body text is at most 60
 - From 768px, the objects are live 3D. They sway. The app screen in "How I work" is built from eight blocks that fly between their places in the design, the code and the finished app (`src/components/three/ScreenStory.tsx`).
 - The envelope in the contact section follows the form (`src/components/three/LetterStory.tsx`). It starts closed, opens after the first answer, and its letter is written as questions are answered. Opening the email closes it and sends it flying, then a new one takes its place. A chat bubble, a website and a phone circle it, and the scene leans toward the mouse. It is decoration: the form says everything in text.
 - Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
+
+## Blueprint mode
+
+- The switch turns the finished page into a blueprint: a grid, outlined titles, dashed boxes around text, and pictures, 3D objects and the character drawn as lines. A line of light sweeps down the screen while it changes. With reduced motion, or in browsers without view transitions, it changes at once.
+- Each main part gets a label with its component name and real size. Picking a label opens a panel with a short explanation, the tools, the measurements and a few lines of its code, with a link to the file on GitHub.
+- The panel closes with its button, with Escape, or when its part scrolls out of view.
+- Everything on the page keeps working in this mode. It is off again after a reload.
 
 ## Generated images
 

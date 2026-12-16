@@ -3,6 +3,7 @@ import { ROUTE } from "@/constants/routes";
 import { NAV, SITE } from "@/constants/text";
 import styles from "./Header.module.css";
 import { Logo } from "./Logo";
+import { BlueprintSwitch } from "./BlueprintSwitch";
 
 export function Header() {
   return (
@@ -12,7 +13,7 @@ export function Header() {
           <Logo />
           <span className={styles.name}>{SITE.ownerName}</span>
         </Link>
-        <nav aria-label={NAV.mainLabel}>
+        <nav className={styles.nav} aria-label={NAV.mainLabel}>
           <ul className={styles.links}>
             <li>
               <Link href={ROUTE.projects}>{NAV.projects}</Link>
@@ -27,6 +28,7 @@ export function Header() {
             <li className={styles.pending}>{NAV.resume}</li>
           </ul>
         </nav>
+        <BlueprintSwitch />
       </div>
     </header>
   );

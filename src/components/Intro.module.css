@@ -3,7 +3,13 @@
   --shift: calc(var(--progress, 0) * 60vw);
 }
 
+/* Below the header */
+.tag {
+  top: var(--header-height);
+}
+
 .pinned {
+  position: relative;
   display: grid;
   align-content: center;
   gap: var(--space-24);

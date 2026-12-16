@@ -12,6 +12,7 @@ export const SECTION_ID = {
 export const ROUTE = {
   home: "/",
   sitemap: "/sitemap.xml",
+  blueprintCode: "/blueprint.json",
   projects: `/#${SECTION_ID.projects}`,
   about: `/#${SECTION_ID.about}`,
   contact: `/#${SECTION_ID.contact}`,
@@ -28,6 +29,8 @@ export const SHARE_IMAGE = {
 export const CONTACT_LINK = {
   email: "mailto:joshjacinto22@gmail.com",
   github: "https://github.com/joshbenandiel",
+  /** The code of this site. Add a file path to open that file. */
+  source: "https://github.com/joshbenandiel/latest-portfolio/blob/main",
   linkedin: "https://www.linkedin.com/in/joshua-jacinto-b357541b2/",
 } as const;
 

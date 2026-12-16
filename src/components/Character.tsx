@@ -6,6 +6,7 @@ import { CHARACTER, SPEECH } from "@/constants/text";
 import { MEDIA } from "@/constants/media";
 import { useLive3D } from "@/hooks/useLive3D";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useBlueprint } from "@/hooks/useBlueprint";
 import styles from "./Character.module.css";
 import { CharacterCanvas, type Talk } from "./character/CharacterCanvas";
 import { SpeechBubble } from "./SpeechBubble";
@@ -20,6 +21,7 @@ type Props = {
 export function Character({ excited, progress }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const { visible } = useLive3D(container);
+  const { on: blueprint } = useBlueprint();
   const animated = !useMediaQuery(MEDIA.reducedMotion);
   const [ready, setReady] = useState(false);
   const showScene = animated && ready;
@@ -28,7 +30,7 @@ export function Character({ excited, progress }: Props) {
   const spoken = useRef(0);
 
   const onTalk = useCallback((about: Talk) => {
-    setText(about === "contact" ? SPEECH.contact : SPEECH.lines[spoken.current++ % SPEECH.lines.length]);
+    setText(about !== "greeting" ? SPEECH[about] : SPEECH.lines[spoken.current++ % SPEECH.lines.length]);
     setTalking(true);
   }, []);
   const onQuiet = useCallback(() => setTalking(false), []);
@@ -42,6 +44,7 @@ export function Character({ excited, progress }: Props) {
             <CharacterCanvas
               playing={visible}
               excited={excited}
+              blueprint={blueprint}
               progress={progress}
               onReady={() => setReady(true)}
               onTalk={onTalk}

@@ -1,0 +1,161 @@
+.panel {
+  position: fixed;
+  z-index: 15;
+  right: var(--page-margin);
+  bottom: calc(var(--touch-target) + var(--space-24));
+  left: var(--page-margin);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  max-height: 55svh;
+  padding: var(--space-16);
+  border: 1px solid var(--accent);
+  border-radius: var(--space-16);
+  background: var(--bg);
+  font-size: var(--size-small);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.hint {
+  position: fixed;
+  z-index: 15;
+  bottom: var(--space-16);
+  left: var(--page-margin);
+  /* Leaves room for the switch beside it */
+  max-width: calc(100vw - 2 * var(--page-margin) - 130px);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--accent);
+  border-radius: var(--space-16);
+  background: var(--bg);
+  font-size: var(--size-small);
+  line-height: 1.4;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.title {
+  color: var(--accent);
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--size-logo);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Focused by code when a part is picked. */
+.title:focus {
+  outline: none;
+}
+
+.close {
+  position: relative;
+  flex: none;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin: calc(var(--space-8) * -1);
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--accent);
+}
+
+.close::before,
+.close::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--space-16);
+  height: 2px;
+  background: currentcolor;
+  content: "";
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.close::after {
+  rotate: -45deg;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.tools li {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.measures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-24);
+}
+
+.measures dt {
+  color: var(--muted);
+}
+
+.measures dd {
+  font-weight: 600;
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-12);
+  border-radius: var(--space-12);
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code [data-token="comment"] {
+  color: var(--muted);
+}
+
+.code [data-token="text"] {
+  color: var(--clay-teal);
+}
+
+.code [data-token="keyword"] {
+  color: color-mix(in oklab, var(--clay-violet) 70%, var(--text));
+}
+
+.code [data-token="number"] {
+  color: color-mix(in oklab, var(--clay-blue) 60%, var(--text));
+}
+
+@media (min-width: 768px) {
+  .panel {
+    right: var(--space-24);
+    bottom: var(--space-24);
+    left: auto;
+    width: 440px;
+    max-height: calc(100svh - var(--header-height) - var(--space-48));
+    padding: var(--space-24);
+  }
+
+  .panel[data-side="left"] {
+    right: auto;
+    left: var(--space-24);
+  }
+
+  .hint {
+    left: 50%;
+    width: max-content;
+    translate: -50% 0;
+  }
+}

@@ -92,6 +92,14 @@ Animation that runs by itself must be off with reduced motion, and 3D scenes mus
 
 Measure the first five on the production build, not the development server.
 
+## Blueprint mode
+
+- The parts, and which lines of code they show, are in `src/constants/blueprint.ts`. Their texts are in `BLUEPRINT` in `src/constants/text.ts`.
+- The code is read from the source files during the build (`src/app/blueprint.json/route.ts`), so it is always the real code. If the first line of an excerpt changes, the build fails and says which one.
+- To add a part: add it to `BlueprintPart`, give it a source and texts, and put `<BlueprintTag>` inside a positioned element.
+- The panel and the code are only downloaded when the mode is switched on.
+- Links go to the `main` branch on GitHub, so the repository must stay public.
+
 ## Search and sharing
 
 - A unique title and description on every page

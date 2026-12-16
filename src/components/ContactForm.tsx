@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { CONTACT_LINK } from "@/constants/routes";
 import { CONTACT_FORM } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import styles from "./ContactForm.module.css";
+import { BlueprintTag } from "./BlueprintTag";
 
 const STEPS = CONTACT_FORM.steps;
 
@@ -70,6 +72,7 @@ export function ContactForm({ onStep, onSend }: Props) {
 
   return (
     <div className={styles.form}>
+      <BlueprintTag part={BlueprintPart.ContactForm} />
       <div className={styles.progress} aria-hidden="true">
         {STEPS.map(({ text }, index) => (
           <span key={text} data-done={index < step} data-current={index === step} />

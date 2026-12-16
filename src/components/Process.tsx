@@ -4,10 +4,12 @@ import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
 import { ART } from "@/constants/routes";
 import { PROCESS } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import { useLive3D } from "@/hooks/useLive3D";
 import { throughCenter, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Artwork } from "./Artwork";
 import styles from "./Process.module.css";
+import { BlueprintTag } from "./BlueprintTag";
 
 const ProcessScene = dynamic(() => import("./three/ProcessScene"), { ssr: false });
 
@@ -33,6 +35,7 @@ export function Process() {
     <section className={`container ${styles.section}`} aria-labelledby="process-title">
       <h2 id="process-title">{PROCESS.title}</h2>
       <div ref={steps} className={styles.steps} data-live={live && ready}>
+        <BlueprintTag part={BlueprintPart.Process} />
         {live && (
           <div className={styles.track} aria-hidden="true">
             <div className={styles.stage}>

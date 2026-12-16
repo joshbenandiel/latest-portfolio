@@ -1,4 +1,5 @@
 .section {
+  position: relative;
   display: grid;
   gap: var(--space-64);
   padding-block: var(--space-96);

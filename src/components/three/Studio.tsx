@@ -1,10 +1,14 @@
-import { useMemo } from "react";
+import { useThree } from "@react-three/fiber";
+import { useLayoutEffect, useMemo } from "react";
+import { MeshBasicMaterial } from "three";
+import { useBlueprint } from "@/hooks/useBlueprint";
 
 const RIM = ["teal", "violet"] as const;
 
 /** Lighting shared by every 3D scene, so all objects look like one set. */
 export function StudioLights() {
   const { teal, violet } = useTokens("clay", RIM);
+  useWireframe(teal);
   return (
     <>
       <hemisphereLight intensity={1.5} />
@@ -20,6 +24,23 @@ export function StudioLights() {
       <directionalLight position={[-4, 3, -3]} intensity={4} color={teal} />
     </>
   );
+}
+
+/** Draws the whole scene as a wireframe in blueprint mode. */
+function useWireframe(color: string) {
+  const { scene, invalidate } = useThree();
+  const { on } = useBlueprint();
+  useLayoutEffect(() => {
+    if (!on) return;
+    const wires = new MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.14, depthWrite: false });
+    scene.overrideMaterial = wires;
+    invalidate();
+    return () => {
+      scene.overrideMaterial = null;
+      wires.dispose();
+      invalidate();
+    };
+  }, [on, color, scene, invalidate]);
 }
 
 /** Reads design tokens such as --clay-violet, because WebGL cannot use CSS variables. */

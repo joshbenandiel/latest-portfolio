@@ -16,7 +16,7 @@ const KEYBOARD = { top: 915, left: 227, right: 752 };
 /** Keys struck by each finger, from left to right as seen on screen. */
 const FINGER_KEYS = ["1QAZ", "2WSX", "3EDC", "45RTFGVB", "67YUHJNM", "8IK", "9OL", "0P"];
 
-const UNIFORMS = ["picture", "time", "look", "blink", "joy", "typed", "mouth", "hits", "focus", "ripple", "rise", "glowA", "glowB"] as const;
+const UNIFORMS = ["picture", "time", "look", "blink", "joy", "typed", "mouth", "hits", "focus", "ripple", "blueprint", "rise", "glowA", "glowB"] as const;
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
 
 async function loadImage(src: string) {
@@ -70,12 +70,14 @@ function readColor(token: string): [number, number, number] {
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
 }
 
-/** What made the character talk: a hover or tap, or the contact button. */
-export type Talk = "greeting" | "contact";
+/** What made the character talk: a hover or tap, the contact button, or blueprint mode. */
+export type Talk = "greeting" | "contact" | "blueprint";
 
 type Props = {
   playing: boolean;
   excited: boolean;
+  /** Draws the character as lines. */
+  blueprint: boolean;
   /** Scroll progress from 0 to 1, which turns the head from side to side. */
   progress: RefObject<number>;
   onReady: () => void;
@@ -84,16 +86,16 @@ type Props = {
 };
 
 /** Draws the animated character. Draws nothing, and never calls onReady, without WebGL 2. */
-export function CharacterCanvas({ playing, excited, progress, onReady, onTalk, onQuiet }: Props) {
+export function CharacterCanvas({ playing, excited, blueprint, progress, onReady, onTalk, onQuiet }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   // The drawing loop reads the latest values from here, so it never has to restart.
-  const input = useRef({ playing, excited, onReady, onTalk, onQuiet });
+  const input = useRef({ playing, excited, blueprint, onReady, onTalk, onQuiet });
   const resume = useRef<() => void>(() => {});
 
   useEffect(() => {
-    input.current = { playing, excited, onReady, onTalk, onQuiet };
-    if (playing) resume.current();
-  }, [playing, excited, onReady, onTalk, onQuiet]);
+    input.current = { playing, excited, blueprint, onReady, onTalk, onQuiet };
+    resume.current();
+  }, [playing, excited, blueprint, onReady, onTalk, onQuiet]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -112,6 +114,7 @@ export function CharacterCanvas({ playing, excited, progress, onReady, onTalk, o
     let talking = false;
     let hovered = false;
     let wasExcited = false;
+    let wasBlueprint = false;
 
     const talk = (about: Talk) => {
       left.talk = TALK_LENGTH;
@@ -193,7 +196,10 @@ export function CharacterCanvas({ playing, excited, progress, onReady, onTalk, o
         state.x = ease(state.x, pointer.x + turn + Math.sin(state.time * 0.5) * 0.25, 6);
         state.y = ease(state.y, pointer.y + Math.sin(state.time * 0.37) * 0.15, 6);
 
-        const { excited } = input.current;
+        const { excited, blueprint } = input.current;
+        if (blueprint && !wasBlueprint && input.current.playing) talk("blueprint");
+        wasBlueprint = blueprint;
+        gl.uniform1f(uniforms.blueprint, blueprint ? 1 : 0);
         if (excited && !wasExcited) talk("contact");
         wasExcited = excited;
         for (const name of ["talk", "react", "focus", "blink", "bubble"] as const) {

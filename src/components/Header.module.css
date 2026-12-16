@@ -75,4 +75,12 @@
   .links {
     column-gap: var(--space-32);
   }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .inner {
+    gap: var(--space-32);
+  }
 }

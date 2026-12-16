@@ -4,11 +4,13 @@ import dynamic from "next/dynamic";
 import { type PointerEvent, useCallback, useRef, useState } from "react";
 import { ART, CONTACT_LINK, SECTION_ID } from "@/constants/routes";
 import { CONTACT } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import { useLive3D } from "@/hooks/useLive3D";
 import { entering, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Artwork } from "./Artwork";
 import styles from "./Contact.module.css";
 import { ContactForm } from "./ContactForm";
+import { BlueprintTag } from "./BlueprintTag";
 
 const ContactScene = dynamic(() => import("./three/ContactScene"), { ssr: false });
 
@@ -55,6 +57,7 @@ export function Contact() {
         </div>
         <ContactForm onStep={setStep} onSend={() => setSent((count) => count + 1)} />
         <div ref={scene} className={styles.scene} data-live={live && ready}>
+          <BlueprintTag part={BlueprintPart.LetterStory} />
           <Artwork className={styles.still} src={ART.envelope} alt="" />
           {live && (
             <div className={styles.live} aria-hidden="true">

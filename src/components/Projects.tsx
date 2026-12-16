@@ -4,10 +4,12 @@ import Link from "next/link";
 import { type CSSProperties, useRef } from "react";
 import { ROUTE, SECTION_ID } from "@/constants/routes";
 import { WORK } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import { type Project, projects } from "@/content/projects";
 import { coveredByNext, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Cover } from "./Cover";
 import styles from "./Projects.module.css";
+import { BlueprintTag } from "./BlueprintTag";
 
 export function Projects() {
   return (
@@ -45,6 +47,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <li ref={card} className={styles.item} style={{ "--index": index } as CSSProperties}>
       <article className={styles.card}>
+        <BlueprintTag part={BlueprintPart.ProjectCard} />
         <div className={styles.details}>
           <h3 className={styles.title}>
             <Link href={ROUTE.project(project.slug)} onFocus={reveal}>

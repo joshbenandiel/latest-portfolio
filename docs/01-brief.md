@@ -29,6 +29,7 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 - Home page: introduction with one animated character, selected projects, how I work, short about section, contact
 - One page per featured project, four in total
 - Contact form with two questions to tap. It writes a message that can be edited, and opens the visitor's email app. It needs no backend. Added on 16 December 2026
+- Blueprint mode: a switch that turns the page into a blueprint and shows the real code behind each part. It proves the skill instead of claiming it. Added on 16 December 2026
 - Downloadable resume (PDF)
 - Custom 404 page
 

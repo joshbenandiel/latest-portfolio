@@ -3,8 +3,10 @@
 import { type CSSProperties, useRef } from "react";
 import { SECTION_ID } from "@/constants/routes";
 import { ABOUT } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
 import styles from "./About.module.css";
+import { BlueprintTag } from "./BlueprintTag";
 
 /** 0 as the paragraph enters near the bottom, 1 once it is around the middle. */
 const readingProgress = (element: HTMLElement) => {
@@ -21,6 +23,7 @@ export function About() {
 
   return (
     <section id={SECTION_ID.about} className={`container ${styles.section}`} aria-labelledby="about-title">
+      <BlueprintTag part={BlueprintPart.About} />
       <h2 id="about-title">{ABOUT.title}</h2>
       <p ref={statement} className={styles.statement}>
         {words.map((word, index) => (

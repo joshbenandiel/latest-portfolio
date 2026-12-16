@@ -26,6 +26,7 @@ uniform float mouth;      // 0 closed, 1 wide open
 uniform float hits[8];    // 1 as a finger strikes a key, fading to 0
 uniform float focus;      // 1 while the visitor does the typing
 uniform vec3 ripple;      // where a click landed, and its age from 0 to 1
+uniform float blueprint;       // 1 draws only the lines
 uniform float rise;       // 0 to 1, scrolling lifts the sparks
 uniform vec3 glowA;
 uniform vec3 glowB;
@@ -150,6 +151,17 @@ vec3 speak(vec2 p, vec3 color, vec2 lip) {
   return mix(mix(color, shade, inside), vec3(0.3, 0.13, 0.1), ink);
 }
 
+// The picture as bright lines on dark glass, drawn where its colors or its edge change
+vec4 outline(vec2 p, vec3 color, float person) {
+  vec4 across = texture(picture, (p + vec2(1.6, 0.0)) / 1024.0) - texture(picture, (p - vec2(1.6, 0.0)) / 1024.0);
+  vec4 down = texture(picture, (p + vec2(0.0, 1.6)) / 1024.0) - texture(picture, (p - vec2(0.0, 1.6)) / 1024.0);
+  float line = smoothstep(0.06, 0.4, length(across) + length(down));
+  // The eyes and the open mouth are painted by code, so they are not in the picture
+  line = max(line, smoothstep(0.12, 0.5, length(fwidth(color))) * person);
+  vec3 ink = mix(glowA, glowB, smoothstep(300.0, 800.0, p.x));
+  return vec4(ink * line + ink * dot(color, vec3(0.33)) * person * 0.14, max(line, person * 0.85));
+}
+
 void main() {
   vec2 p = spot - movement(spot);
 
@@ -200,4 +212,5 @@ void main() {
 
   // Light is added to the page behind, so it has no opacity of its own
   result = vec4(color * person + light * (1.0 - person), person);
+  if (blueprint > 0.5) result = outline(p, color, person);
 }`;

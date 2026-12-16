@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/Cover";
+import { BlueprintTag } from "@/components/BlueprintTag";
 import { ROUTE, SHARE_IMAGE } from "@/constants/routes";
 import { PROJECT_PAGE, SHARE } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import { projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
@@ -44,6 +46,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className={`container ${styles.article}`}>
+      <BlueprintTag part={BlueprintPart.ProjectPage} className={styles.tag} />
       <div className={styles.intro}>
         <h1>{project.title}</h1>
         <p className={styles.summary}>{project.summary}</p>

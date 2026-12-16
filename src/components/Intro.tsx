@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { ROUTE } from "@/constants/routes";
 import { INTRO, SITE } from "@/constants/text";
+import { BlueprintPart } from "@/constants/blueprint";
 import { throughPinned, useScrollProgress } from "@/hooks/useScrollProgress";
 import { Character } from "./Character";
 import { Holograms } from "./Holograms";
 import styles from "./Intro.module.css";
+import { BlueprintTag } from "./BlueprintTag";
 
 export function Intro() {
   const section = useRef<HTMLElement>(null);
@@ -23,11 +25,13 @@ export function Intro() {
   return (
     <section ref={section} className={styles.intro} aria-label={INTRO.label}>
       <div className={`container ${styles.pinned}`}>
+        <BlueprintTag part={BlueprintPart.Intro} className={styles.tag} />
         <h1 className={styles.greeting}>
           <span>{INTRO.greeting}</span> <span>{SITE.firstName}</span>
         </h1>
         <div className={styles.character}>
           <Holograms progress={progress} />
+          <BlueprintTag part={BlueprintPart.Character} />
           <Character excited={excited} progress={progress} />
         </div>
         <div className={styles.text}>

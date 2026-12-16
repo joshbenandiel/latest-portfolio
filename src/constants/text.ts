@@ -47,6 +47,53 @@ export const CHARACTER = {
 export const SPEECH = {
   lines: ["Hi, I’m Josh!", "I build web and mobile apps.", "Scroll down for my projects."],
   contact: "Let’s talk!",
+  blueprint: "This is how I built it.",
+} as const;
+
+/** Blueprint mode. The keys of `parts` are the values of BlueprintPart. */
+export const BLUEPRINT = {
+  switch: "Blueprint",
+  hint: "Pick a label for its code",
+  close: "Close details",
+  tools: "Built with",
+  source: "Open the file on GitHub",
+  size: (width: number, height: number) => `${width} × ${height}`,
+  pixels: (value: number) => `${value}px`,
+  measures: { size: "Size", padding: "Padding", gap: "Gap", radius: "Radius", title: "Title text" },
+  parts: {
+    Intro: {
+      about: "The greeting splits apart as you scroll. A small script writes the scroll progress to one CSS variable, and CSS does the rest.",
+      tools: ["React", "CSS"],
+    },
+    Character: {
+      about: "One flat illustration, brought to life by a shader. It moves parts of the picture to blink, talk, type and look at your cursor.",
+      tools: ["WebGL 2", "GLSL", "TypeScript"],
+    },
+    ProjectCard: {
+      about: "Cards stack on top of each other with sticky positioning. On phones they are a plain list.",
+      tools: ["React", "CSS"],
+    },
+    Process: {
+      about: "Eight blocks fly between three layouts: the design, the code and the finished app. Each block knows its place in all of them.",
+      tools: ["Three.js", "React Three Fiber", "TypeScript"],
+    },
+    About: {
+      about: "Words light up as you read. Each one knows its place in the paragraph, and CSS works out the color.",
+      tools: ["React", "CSS"],
+    },
+    LetterStory: {
+      about: "On larger screens, the envelope follows your answers in the form. Every movement eases toward a target, so it can change direction halfway.",
+      tools: ["Three.js", "React Three Fiber", "TypeScript"],
+    },
+    ContactForm: {
+      about: "Two taps write an email for you. The site stores and sends nothing, so it needs no server.",
+      tools: ["React", "TypeScript"],
+    },
+    ProjectPage: {
+      about: "One template makes every project page. They are built ahead of time as plain HTML, so they open quickly.",
+      tools: ["Next.js", "React", "TypeScript"],
+    },
+  },
 } as const;
 
 export const WORK = {
