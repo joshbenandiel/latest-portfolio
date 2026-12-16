@@ -22,7 +22,7 @@ Use the current stable versions when the project is created, and commit the lock
 ```text
 portfolio/
   docs/                 Planning documents
-  public/               art/: character artwork, still images of the 3D objects; resume.pdf, social image (to be added)
+  public/               art/: character artwork, still images of the 3D objects; resume.pdf (to be added later)
   src/
     app/                Layout, home page, not-found
     components/         One file per section, plus Header, Character, Holograms and Cover

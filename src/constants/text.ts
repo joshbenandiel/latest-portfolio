@@ -26,7 +26,6 @@ export const NAV = {
   projects: "Projects",
   about: "About",
   contact: "Contact",
-  resume: "Resume",
 } as const;
 
 export const INTRO = {

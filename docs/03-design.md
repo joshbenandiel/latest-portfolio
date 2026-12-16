@@ -10,7 +10,6 @@
 
 ```text
 /                    Home
-/resume.pdf          Resume
 /404                 Not found
 ```
 
@@ -18,7 +17,7 @@
 
 | Section | Contents | Scroll effect |
 | --- | --- | --- |
-| Header | Logo and name, links to Projects, About and Contact, resume, blueprint switch (on phones the switch floats at the bottom right) | Stays at the top |
+| Header | Logo and name, links to Projects, About and Contact, blueprint switch (on phones the switch floats at the bottom right) | Stays at the top |
 | Introduction | Large greeting with your name, animated character, one-sentence statement, availability, contact button | The greeting splits apart, the character looks from side to side, and the floating shapes glide apart |
 | Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
 | How I work | Design, Build, Launch | One 3D app screen changes as you scroll: a design being arranged, then lines of code, then the finished website and phone app (from 768px) |

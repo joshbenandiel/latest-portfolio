@@ -9,7 +9,6 @@ Exception: the pages in phase 3 were designed and built with placeholder text be
 - [ ] Fill in the basics and introduction in [02-content.md](02-content.md)
 - [x] Choose four projects and describe their stack
 - [x] Draw an illustration for each project
-- [ ] Update the resume PDF
 - [ ] Confirm the assumptions in [01-brief.md](01-brief.md) and [04-technical.md](04-technical.md)
 
 **Done when:** two projects are complete and no `TODO` remains in the basics.

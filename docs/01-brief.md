@@ -8,7 +8,7 @@ Get the right person to contact me after a short visit. Every page either helps 
 
 | Visitor | What they need | Where they get it |
 | --- | --- | --- |
-| Recruiter | Role, skills, location and resume, within seconds | Home page, resume link |
+| Recruiter | Role, skills and location, within seconds | Home page |
 | Hiring manager or senior engineer | Which tools I used | Project cards, blueprint mode |
 | Potential client | Confidence that I can build their kind of product | Project cards, contact |
 
@@ -30,7 +30,6 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 - Four featured projects, as cards on the home page. Their separate pages were removed on 16 December 2026, so that the site is one page
 - Contact form with two questions to tap. It writes a message that can be edited, and opens the visitor's email app. It needs no backend. Added on 16 December 2026
 - Blueprint mode: a switch that turns the page into a blueprint and shows the real code behind each part. It proves the skill instead of claiming it. Added on 16 December 2026
-- Downloadable resume (PDF)
 - Custom 404 page
 
 **Not included, and why**
@@ -40,6 +39,7 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 | Blog | An empty or abandoned blog looks worse than none. Add it once three posts are written. |
 | Content management system | One author who can edit Markdown does not need one. |
 | Skill percentage bars | "JavaScript 85%" means nothing. Projects show skill better. |
+| Downloadable resume (PDF) | Postponed on 16 December 2026. The owner will add it later, with a link in the header. |
 | Testimonials | Add them only when real people have given real quotes. |
 
 ## Success criteria

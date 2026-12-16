@@ -24,8 +24,6 @@ export function Header() {
             <li>
               <Link href={ROUTE.contact}>{NAV.contact}</Link>
             </li>
-            {/* Becomes a link once public/resume.pdf exists. */}
-            <li className={styles.pending}>{NAV.resume}</li>
           </ul>
         </nav>
         <BlueprintSwitch />
