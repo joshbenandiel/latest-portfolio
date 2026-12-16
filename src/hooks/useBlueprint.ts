@@ -5,9 +5,10 @@ import type { BlueprintPart } from "@/constants/blueprint";
 
 /** The part being inspected, the element it is drawn on, and the label that opened it. */
 export type Inspected = { part: BlueprintPart; element: HTMLElement; label: HTMLElement };
-type State = { on: boolean; inspected?: Inspected };
+/** `explored` turns true once a part has been opened, so the hint can go. */
+type State = { on: boolean; explored: boolean; inspected?: Inspected };
 
-const OFF: State = { on: false };
+const OFF: State = { on: false, explored: false };
 let state = OFF;
 const listeners = new Set<() => void>();
 
@@ -32,13 +33,14 @@ export function useBlueprint() {
   );
 }
 
-export const inspect = (inspected?: Inspected) => change({ on: state.on, inspected });
+export const inspect = (inspected?: Inspected) => 
+  change({ on: state.on, explored: state.explored || inspected !== undefined, inspected });
 
 /** Switches with a line of light that sweeps down the screen, where the browser supports it. */
 export function toggleBlueprint() {
   const root = document.documentElement;
   const apply = () => {
-    flushSync(() => change({ on: !state.on }));
+    flushSync(() => change({ ...OFF, on: !state.on }));
     root.toggleAttribute("data-blueprint", state.on);
   };
   if (!("startViewTransition" in document) || window.matchMedia(MEDIA.reducedMotion).matches) return apply();

@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_LINK, ROUTE } from "@/constants/routes";
+import { MEDIA } from "@/constants/media";
 import { BLUEPRINT } from "@/constants/text";
 import { BLUEPRINT_SOURCE, type BlueprintPart } from "@/constants/blueprint";
 import { inspect, useBlueprint } from "@/hooks/useBlueprint";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import styles from "./BlueprintPanel.module.css";
 
 enum Token {
@@ -54,9 +56,9 @@ function measure(element: HTMLElement) {
 
 /** Explains the part that the visitor picked: what it does, its measurements and its code. */
 export default function BlueprintPanel() {
-  const { inspected } = useBlueprint();
+  const { inspected, explored } = useBlueprint();
+  const mouse = useMediaQuery(MEDIA.mouse);
   const heading = useRef<HTMLHeadingElement>(null);
-  const hinted = useRef(false);
   const [code, setCode] = useState<Partial<Record<BlueprintPart, string>>>({});
 
   useEffect(() => {
@@ -73,9 +75,7 @@ export default function BlueprintPanel() {
   };
 
   useEffect(() => {
-    if (!inspected) return;
-    hinted.current = true;
-    heading.current?.focus({ preventScroll: true });
+    if (inspected) heading.current?.focus({ preventScroll: true });
   }, [inspected]);
 
   // The details go when their part scrolls out of view, or is removed with its page.
@@ -90,9 +90,9 @@ export default function BlueprintPanel() {
 
   if (!inspected) {
     return (
-      !hinted.current && (
+      !explored && (
         <p className={styles.hint} role="status">
-          {BLUEPRINT.hint}
+          {mouse ? BLUEPRINT.hintMouse : BLUEPRINT.hintTouch}
         </p>
       )
     );

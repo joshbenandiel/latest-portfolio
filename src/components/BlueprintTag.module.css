@@ -29,6 +29,22 @@
   pointer-events: auto;
 }
 
+/* Asks to be opened, until the visitor has opened one */
+.label[data-new="true"] {
+  animation: ask 1.6s ease-out infinite;
+}
+
+@keyframes ask {
+  from {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+
+  70%,
+  to {
+    box-shadow: 0 0 0 var(--space-12) transparent;
+  }
+}
+
 /* A larger area to tap */
 .label::after {
   position: absolute;

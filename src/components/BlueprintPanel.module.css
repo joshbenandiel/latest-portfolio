@@ -20,16 +20,16 @@
 .hint {
   position: fixed;
   z-index: 15;
-  bottom: var(--space-16);
+  bottom: var(--space-12);
   left: var(--page-margin);
   /* Leaves room for the switch beside it */
   max-width: calc(100vw - 2 * var(--page-margin) - 130px);
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-4) var(--space-12);
   border: 1px solid var(--accent);
   border-radius: var(--space-16);
   background: var(--bg);
   font-size: var(--size-small);
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 .top {
@@ -156,6 +156,7 @@
   .hint {
     left: 50%;
     width: max-content;
+    padding-block: var(--space-8);
     translate: -50% 0;
   }
 }
