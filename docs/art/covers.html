@@ -2,6 +2,9 @@
 <!--
   Source of the project illustrations in public/art: store.webp, social.webp, games.webp and property.webp.
   Each .scene is one 1200 by 1200 image with a transparent background.
+  The same drawings are also cut into flat layers, in public/art/<scene>/: window, phone, orb-1, orb-2, and the
+  four parts marked data-piece as piece-1 to piece-4. In the window, the pieces leave empty slots. The site puts
+  the layers back together in 3D (src/components/Cover.tsx). Positions are in src/constants/covers.ts.
   The screens are invented. They show the kind of app, not a real product.
   Colors are copied from src/styles/tokens.css.
 -->
@@ -157,12 +160,12 @@ h3 { font-size: 27px; line-height: 1.1; }
     <div class="bar"><i style="background:var(--violet)"></i><i style="background:var(--blue)"></i><i style="background:var(--teal)"></i></div>
     <div class="store-body">
       <div class="row"><span class="mark"></span><span class="search">Search drinks</span><span class="pill">Stores</span><span class="pill on">Cart 2</span></div>
-      <div class="banner"><h3 style="font-size:36px">Cold drinks,<br>at your door</h3>
+      <div data-piece="1" class="banner"><h3 style="font-size:36px">Cold drinks,<br>at your door</h3>
         <svg viewBox="0 0 150 150" style="color:var(--teal)"><use href="#bottle" x="0" width="60" height="150"/><use href="#can" x="66" width="70" height="150" style="color:#1b2542"/></svg></div>
       <div class="grid">
-        <div class="card product"><span class="photo" style="background:#23466b;color:var(--teal)"><svg viewBox="0 0 60 150"><use href="#bottle"/></svg></span><span class="l" style="width:80%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
-        <div class="card product"><span class="photo" style="background:#3a3470;color:var(--violet)"><svg viewBox="0 0 70 150"><use href="#can"/></svg></span><span class="l" style="width:66%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
-        <div class="card product"><span class="photo" style="background:#24407a;color:var(--blue)"><svg viewBox="0 0 60 150"><use href="#bottle"/></svg></span><span class="l" style="width:74%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
+        <div data-piece="2" class="card product"><span class="photo" style="background:#23466b;color:var(--teal)"><svg viewBox="0 0 60 150"><use href="#bottle"/></svg></span><span class="l" style="width:80%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
+        <div data-piece="3" class="card product"><span class="photo" style="background:#3a3470;color:var(--violet)"><svg viewBox="0 0 70 150"><use href="#can"/></svg></span><span class="l" style="width:66%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
+        <div data-piece="4" class="card product"><span class="photo" style="background:#24407a;color:var(--blue)"><svg viewBox="0 0 60 150"><use href="#bottle"/></svg></span><span class="l" style="width:74%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
         <div class="card product"><span class="photo" style="background:#23466b;color:var(--mist)"><svg viewBox="0 0 70 150"><use href="#can"/></svg></span><span class="l" style="width:80%"></span><span class="l" style="width:48%;background:var(--teal)"></span></div>
       </div>
     </div>
@@ -183,10 +186,10 @@ h3 { font-size: 27px; line-height: 1.1; }
   <div class="window">
     <div class="bar"><i style="background:var(--violet)"></i><i style="background:var(--blue)"></i><i style="background:var(--teal)"></i></div>
     <div class="room">
-      <div class="tile" style="background:linear-gradient(160deg,#4b8ff2,#2a4f94)"><svg viewBox="0 0 120 120" style="--hair:#1b2542;--top:#4fdde4"><use href="#person"/></svg><span class="live" style="position:absolute;left:14px;top:14px">Live</span><span class="name">Host</span></div>
-      <div class="tile" style="background:linear-gradient(160deg,#9b72f0,#553a9c)"><svg viewBox="0 0 120 120" style="--hair:#5a3524;--top:#eef4fc"><use href="#person"/></svg><span class="name">Co-host</span></div>
-      <div class="tile" style="background:linear-gradient(160deg,#4fdde4,#257f9b)"><svg viewBox="0 0 120 120" style="--hair:#2b2350;--top:#9b72f0"><use href="#person"/></svg><span class="name">Guest</span></div>
-      <div class="tile" style="background:linear-gradient(160deg,#3d5287,#22315a)"><svg viewBox="0 0 120 120" style="--hair:#8a5230;--top:#4b8ff2"><use href="#person"/></svg><span class="name">Guest</span></div>
+      <div data-piece="1" class="tile" style="background:linear-gradient(160deg,#4b8ff2,#2a4f94)"><svg viewBox="0 0 120 120" style="--hair:#1b2542;--top:#4fdde4"><use href="#person"/></svg><span class="live" style="position:absolute;left:14px;top:14px">Live</span><span class="name">Host</span></div>
+      <div data-piece="2" class="tile" style="background:linear-gradient(160deg,#9b72f0,#553a9c)"><svg viewBox="0 0 120 120" style="--hair:#5a3524;--top:#eef4fc"><use href="#person"/></svg><span class="name">Co-host</span></div>
+      <div data-piece="3" class="tile" style="background:linear-gradient(160deg,#4fdde4,#257f9b)"><svg viewBox="0 0 120 120" style="--hair:#2b2350;--top:#9b72f0"><use href="#person"/></svg><span class="name">Guest</span></div>
+      <div data-piece="4" class="tile" style="background:linear-gradient(160deg,#3d5287,#22315a)"><svg viewBox="0 0 120 120" style="--hair:#8a5230;--top:#4b8ff2"><use href="#person"/></svg><span class="name">Guest</span></div>
     </div>
     <div class="tools">
       <span class="tool"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></span>
@@ -230,10 +233,10 @@ h3 { font-size: 27px; line-height: 1.1; }
         <g stroke="#ffffff30" stroke-width="3" stroke-dasharray="34 26"><path d="M0 232H1006M0 296H1006"/></g>
       </svg>
       <svg viewBox="0 0 1006 385">
-        <use href="#horse" x="90" y="160" width="165" height="110" style="color:#1b2542;--silk:#4b8ff2"/>
-        <use href="#horse" x="420" y="178" width="180" height="120" style="color:#6b3f2a;--silk:#9b72f0"/>
-        <use href="#horse" x="215" y="222" width="195" height="130" style="color:#dfeaf8;--silk:#1b2542"/>
-        <use href="#horse" x="540" y="238" width="205" height="136" style="color:#2a2140;--silk:#4fdde4"/>
+        <use data-piece="1" href="#horse" x="90" y="160" width="165" height="110" style="color:#1b2542;--silk:#4b8ff2"/>
+        <use data-piece="2" href="#horse" x="420" y="178" width="180" height="120" style="color:#6b3f2a;--silk:#9b72f0"/>
+        <use data-piece="3" href="#horse" x="215" y="222" width="195" height="130" style="color:#dfeaf8;--silk:#1b2542"/>
+        <use data-piece="4" href="#horse" x="540" y="238" width="205" height="136" style="color:#2a2140;--silk:#4fdde4"/>
       </svg>
       <span class="live" style="position:absolute;left:24px;top:24px">Live</span><span class="time">00:12</span>
     </div>
@@ -273,10 +276,10 @@ h3 { font-size: 27px; line-height: 1.1; }
     <div class="row" style="padding:24px 28px 20px"><span class="mark"></span><span class="search">Search by city</span><span class="pill on">Buy</span><span class="pill">Rent</span><span class="pill">Filters</span></div>
     <div class="listing">
       <div class="homes">
-        <div class="card home"><span class="view" style="--sky:#3b6fc4;--roof:#9b72f0"><svg><use href="#house"/></svg></span><span class="l" style="width:78%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
-        <div class="card home"><span class="view" style="--sky:#5a48a6;--roof:#4fdde4"><svg><use href="#tower"/></svg></span><span class="l" style="width:64%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
-        <div class="card home"><span class="view" style="--sky:#2c7f9d;--roof:#9b72f0"><svg><use href="#tower"/></svg></span><span class="l" style="width:70%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
-        <div class="card home"><span class="view" style="--sky:#6d55bd;--roof:#4b8ff2"><svg><use href="#house"/></svg></span><span class="l" style="width:80%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
+        <div data-piece="1" class="card home"><span class="view" style="--sky:#3b6fc4;--roof:#9b72f0"><svg><use href="#house"/></svg></span><span class="l" style="width:78%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
+        <div data-piece="2" class="card home"><span class="view" style="--sky:#5a48a6;--roof:#4fdde4"><svg><use href="#tower"/></svg></span><span class="l" style="width:64%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
+        <div data-piece="3" class="card home"><span class="view" style="--sky:#2c7f9d;--roof:#9b72f0"><svg><use href="#tower"/></svg></span><span class="l" style="width:70%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
+        <div data-piece="4" class="card home"><span class="view" style="--sky:#6d55bd;--roof:#4b8ff2"><svg><use href="#house"/></svg></span><span class="l" style="width:80%"></span><span class="l" style="width:46%;background:var(--teal)"></span></div>
       </div>
       <div class="map"><svg viewBox="0 0 370 518" preserveAspectRatio="xMidYMid slice">
         <path d="M-10 400C90 350 130 460 230 420S350 350 390 370V530H-10z" fill="#257f9b"/>

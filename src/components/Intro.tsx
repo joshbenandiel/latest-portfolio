@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { type FocusEvent, useCallback, useRef, useState } from "react";
 import { ROUTE } from "@/constants/routes";
 import { INTRO, SITE } from "@/constants/text";
 import { BlueprintPart } from "@/constants/blueprint";
@@ -22,8 +22,13 @@ export function Intro() {
   }, []);
   useScrollProgress(section, throughPinned, onProgress);
 
+  /** Tabbing back to the button while the first project covers it brings it back into view. */
+  const reveal = ({ target }: FocusEvent) => {
+    if (progress.current > 0.2 && target.matches(":focus-visible")) section.current?.scrollIntoView();
+  };
+
   return (
-    <section ref={section} className={styles.intro} aria-label={INTRO.label}>
+    <section ref={section} className={styles.intro} aria-label={INTRO.label} onFocus={reveal}>
       <div className={`container ${styles.pinned}`}>
         <BlueprintTag part={BlueprintPart.Intro} className={styles.tag} />
         <h1 className={styles.greeting}>

@@ -1,10 +1,12 @@
+import { GAMES_PIECES, type Piece, PROPERTY_PIECES, SOCIAL_PIECES, STORE_PIECES } from "@/constants/covers";
 import { ART } from "@/constants/routes";
 
-/** Color of the panel behind a project's artwork. Matches the --clay tokens. */
+/** Color of a project's screen. Matches the --clay tokens. */
 export enum Panel {
   Violet = "violet",
   Blue = "blue",
   Teal = "teal",
+  Indigo = "indigo",
 }
 
 /** A small game or tool made for this site. It opens in place of the project's picture. */
@@ -26,6 +28,8 @@ export type Project = {
   /** Image path, and what it shows. Drawn in docs/art/covers.html. */
   cover: string;
   coverAlt: string;
+  /** The parts of the picture that rise out of the app window. */
+  pieces: Piece[];
   panel: Panel;
   demo: Demo;
 };
@@ -47,6 +51,7 @@ export const projects: Project[] = [
       "AG Grid",
     ],
     cover: ART.store,
+    pieces: STORE_PIECES,
     coverAlt: "Illustration of a drinks store on a website, with a shopping cart on a phone",
     panel: Panel.Violet,
     demo: Demo.DrinkStore,
@@ -68,6 +73,7 @@ export const projects: Project[] = [
       "Vitest",
     ],
     cover: ART.social,
+    pieces: SOCIAL_PIECES,
     coverAlt: "Illustration of a live video room on a website, with a voice room on a phone",
     panel: Panel.Blue,
     demo: Demo.VoiceRoom,
@@ -87,6 +93,7 @@ export const projects: Project[] = [
       "Vitest",
     ],
     cover: ART.games,
+    pieces: GAMES_PIECES,
     coverAlt: "Illustration of a live horse race on a website, with a tennis prediction game on a phone",
     panel: Panel.Teal,
     demo: Demo.HorseRace,
@@ -108,8 +115,9 @@ export const projects: Project[] = [
       "TipTap",
     ],
     cover: ART.property,
+    pieces: PROPERTY_PIECES,
     coverAlt: "Illustration of property listings and a map on a website, with one home on a phone",
-    panel: Panel.Violet,
+    panel: Panel.Indigo,
     demo: Demo.HomeFinder,
   },
 ];

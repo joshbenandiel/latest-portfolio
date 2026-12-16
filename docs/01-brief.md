@@ -9,8 +9,8 @@ Get the right person to contact me after a short visit. Every page either helps 
 | Visitor | What they need | Where they get it |
 | --- | --- | --- |
 | Recruiter | Role, skills and location, within seconds | Home page |
-| Hiring manager or senior engineer | Which tools I used | Project cards, blueprint mode |
-| Potential client | Confidence that I can build their kind of product | Project cards, contact |
+| Hiring manager or senior engineer | Which tools I used | Project screens, blueprint mode |
+| Potential client | Confidence that I can build their kind of product | Project screens, contact |
 
 The primary audience is **anyone who needs a frontend developer now**, as an employer or a client. When two needs conflict, theirs wins.
 
@@ -27,7 +27,7 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 **Included**
 
 - Home page: introduction with one animated character, selected projects, how I work, short about section, contact
-- Four featured projects, as cards on the home page. Their separate pages were removed on 16 December 2026, so that the site is one page
+- Four featured projects, each filling the screen on the home page. Their separate pages were removed on 16 December 2026, so that the site is one page
 - Contact form with two questions to tap. It writes a message that can be edited, and opens the visitor's email app. It needs no backend. Added on 16 December 2026
 - Blueprint mode: a switch that turns the page into a blueprint and shows the real code behind each part. It proves the skill instead of claiming it. Added on 16 December 2026
 - A small demo in each project card: fill a crate with drinks, join a voice room, watch a horse race, find a home. They are made for this site and labelled as demos. Nothing is sold, sent or stored, and the race uses points with no value, never money. Added on 16 December 2026

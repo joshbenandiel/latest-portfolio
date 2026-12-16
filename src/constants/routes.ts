@@ -33,6 +33,9 @@ export const CONTACT_LINK = {
 /** The same picture as a line drawing on a transparent background, for blueprint mode. */
 export const lineArt = (src: string) => src.replace("/art/", "/art/lines/");
 
+/** One layer of a project picture, such as its window or phone. */
+export const layerArt = (src: string, layer: string) => src.replace(".webp", `/${layer}.webp`);
+
 /** Files in public/. */
 export const ART = {
   character: "/art/character.webp",

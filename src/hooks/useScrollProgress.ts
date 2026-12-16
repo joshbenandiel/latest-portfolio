@@ -67,10 +67,8 @@ export const entering: Measure = (element) => {
   return (window.innerHeight - top) / (window.innerHeight * 0.8);
 };
 
-/** 0 until the next sibling appears, 1 when it has covered this element. */
-export const coveredByNext: Measure = (element) => {
-  const next = element.nextElementSibling;
-  if (!next) return 0;
-  const { top } = element.getBoundingClientRect();
-  return (window.innerHeight - next.getBoundingClientRect().top) / Math.max(1, window.innerHeight - top);
+/** 0 as the element's top enters the screen, 1 when its end does. */
+export const throughScreen: Measure = (element) => {
+  const { top, height } = element.getBoundingClientRect();
+  return (window.innerHeight - top) / height;
 };

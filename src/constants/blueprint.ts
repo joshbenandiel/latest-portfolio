@@ -21,8 +21,8 @@ export const BLUEPRINT_SOURCE: Record<BlueprintPart, Excerpt> = {
   [BlueprintPart.Character]: { file: "src/components/character/CharacterCanvas.tsx", from: "// Two waves of", lines: 3 },
   [BlueprintPart.ProjectCard]: {
     file: "src/components/Projects.module.css",
-    from: "@media (min-width: 768px) and (min-height",
-    lines: 11,
+    from: "/* Rises like a page",
+    lines: 12,
   },
   [BlueprintPart.DrinkStore]: { file: "src/components/three/StoreScene.tsx", from: "group.current.position.set(", lines: 5 },
   [BlueprintPart.VoiceRoom]: { file: "src/components/three/RoomScene.tsx", from: "// Two waves of", lines: 3 },

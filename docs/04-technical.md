@@ -27,7 +27,7 @@ portfolio/
     app/                Layout, home page, not-found
     components/         One file per section, plus Header, Character, Holograms and Cover
     components/character/  The shader that animates the illustration
-    components/demos/   The demos in the project cards: their shared panel, controls and rules
+    components/demos/   The demos in the projects: their shared panel, controls and rules
     components/three/   3D scenes, objects and lighting
     constants/          text.ts: interface text; routes.ts: links and section ids; media.ts: media queries
     content/            projects.ts: project type and data; demos.ts: what the demos show
@@ -69,13 +69,14 @@ The type is in `src/content/projects.ts`. The build fails if a field is missing.
 | `summary` | text, 160 characters at most |
 | `stack` | list of tool names |
 | `cover`, `coverAlt` | image path, and a description of it |
-| `panel` | color behind the image |
+| `pieces` | the parts that lift out of the app window, from `src/constants/covers.ts` |
+| `panel` | color of the project's screen |
 | `demo` | the demo that opens from the image |
 
 Static export has no image optimizer, so images must be resized and compressed before they are added.
 ## Scroll effects
 
-`useScrollProgress` writes a number from 0 to 1 to the `--progress` CSS variable, and the styles do the rest. No animation library is used. Styles must look finished when `--progress` is missing, because reduced-motion visitors never get it.
+`useScrollProgress` writes a number from 0 to 1 to the `--progress` CSS variable, and the styles do the rest. No animation library is used. In the project screens, `Projects.module.css` turns that one number into `--apart` (the app is coming together) and `--lift` (its pieces rise), and `Cover.module.css` moves the layers with them. Styles must look finished when `--progress` is missing, because reduced-motion visitors never get it.
 
 Animation that runs by itself must be off with reduced motion, and 3D scenes must stop drawing when scrolled out of view. Scenes must never create shapes or redraw textures while running: only move, turn and scale what exists. The character follows the same rule: its pictures are loaded once and only numbers change per frame. CSS animations are turned off for reduced motion in `global.css`.
 

@@ -70,7 +70,7 @@ export const BLUEPRINT = {
       tools: ["WebGL 2", "GLSL", "TypeScript"],
     },
     ProjectCard: {
-      about: "Cards stack on top of each other with sticky positioning. On phones they are a plain list.",
+      about: "Each project is a sticky screen. One number, how far the visitor has scrolled, puts the app together in 3D, takes it apart and tilts the screen. The movement itself is CSS.",
       tools: ["React", "CSS"],
     },
     DrinkStore: {

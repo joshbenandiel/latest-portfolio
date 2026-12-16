@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | Header | Logo and name, links to Projects, About and Contact, blueprint switch (on phones the switch floats at the bottom right) | Stays at the top |
 | Introduction | Large greeting with your name, animated character, one-sentence statement, availability, contact button | The greeting splits apart, the character looks from side to side, and the floating shapes glide apart |
-| Projects | One large card per project: summary, role, platforms, stack, artwork | Cards stack on top of each other (from 768px) |
+| Projects | One full screen per project in its own color: summary, role, platforms, stack, artwork. "Selected projects" is a small label above the first one, so the work comes before any title screen. From 1024px, the project icons sit in the header while a project is on the screen: they show which one, and link to the rest | The first project rises over the pinned introduction. Each screen tilts up into place while its app flies together in 3D. It stays while pieces of the app lift out, then sinks back under the next one (pinned from 1024px; on phones only the app moves) |
 | How I work | Design, Build, Launch | One 3D app screen changes as you scroll: a design being arranged, then lines of code, then the finished website and phone app (from 768px) |
 | About | Statement, skills, recent experience | Words brighten as you read |
 | Contact | Message, email, GitHub, LinkedIn, and a two-tap form (kind of work, web or mobile) that writes a message the visitor can edit. Also closes every other page. | The panel grows into place and the 3D envelope turns to face the visitor (from 768px) |
@@ -53,9 +53,10 @@ Colors for 3D objects and the panels behind them. The teal and violet also color
 | Use | Font | Size |
 | --- | --- | --- |
 | Greeting | Bricolage Grotesque, 800, capitals | 16% of the screen width on phones, 15% from 768px, up to 28% of the screen height or 288px |
+| "Selected projects" label | Instrument Sans, 600 | Body size |
 | Name in the header | Bricolage Grotesque, 700 | 24px, from 768px only |
 | Section title | Bricolage Grotesque, 700 | 40px to 96px |
-| Project title | Bricolage Grotesque, 700 | 36px to 64px |
+| Project title | Bricolage Grotesque, 700 | 36px to 64px, up to 96px on screens of at least 1280 by 840px |
 | Lead text | Either font | 24px to 44px |
 | Small heading | Bricolage Grotesque, 700 | 28px to 36px |
 | Body | Instrument Sans, 400 | 17px to 18px, line height 1.6 |
@@ -70,7 +71,7 @@ Both fonts are open source and served from our own site. Body text is at most 60
 ## Layout
 
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96px
-- Corner radius: 32px for cards, 24px for panels inside them
+- Corner radius: 32px for cards and project screens, 24px for panels inside them
 - Maximum content width: 1280px
 - Page margins: 20px on phones, 32px from 768px
 - Designed for 360px wide first, then extended at 768px. The introduction puts its text beside the character only on wide screens (5:4 or wider)
@@ -96,6 +97,14 @@ Both fonts are open source and served from our own site. Body text is at most 60
 - The envelope in the contact section follows the form (`src/components/three/LetterStory.tsx`). It starts closed, opens after the first answer, and its letter is written as questions are answered. Opening the email closes it and sends it flying, then a new one takes its place. A chat bubble, a website and a phone circle it, and the scene leans toward the mouse. It is decoration: the form says everything in text.
 - Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
 
+## Project screens
+
+- Each project fills the screen with a dark shade of its own color: violet, blue, teal, then indigo (violet mixed with blue). A bright circle behind the app uses the full color. From 1024px the app is on the right, then on the left, in turns.
+- The app is made of flat layers: a browser window, a phone, two icons and four pieces of the window. The browser places them in real 3D, so they overlap and turn like objects.
+- What lifts out belongs to the project: drinks leave the shop, people come forward in the video room, horses run along the track, homes leave the list.
+- The app leans toward the mouse.
+- With reduced motion, the screens follow each other normally and the app stands still with its pieces lifted.
+
 ## Project demos
 
 A button on each project picture swaps the picture for a small demo. The cross brings the picture back.
@@ -110,7 +119,7 @@ A button on each project picture swaps the picture for a small demo. The cross b
 - All demos share one frame: a message, the 3D scene, large controls, and a note with a button or a total (`src/components/demos/DemoPanel.tsx`).
 - The controls are ordinary buttons and a slider, so everything works with a keyboard and the 3D scene is only a picture of the result.
 - Unlike the other 3D scenes, they also run on phones, because the visitor asked for them. With reduced motion, everything jumps to its result. Without WebGL, the project picture takes the place of the scene and the controls still work.
-- A demo pauses while it is off the screen or under another card.
+- A demo pauses while it is off the screen or under the next project.
 
 ## Blueprint mode
 
@@ -122,7 +131,7 @@ A button on each project picture swaps the picture for a small demo. The cross b
 
 ## Generated images
 
-- The project pictures (`store.webp`, `social.webp`, `games.webp` and `property.webp`) are drawn in `docs/art/covers.html`, as 1200 by 1200 images with a transparent background. They show invented app screens in the site colors, with no real brands.
+- The project pictures (`store.webp`, `social.webp`, `games.webp` and `property.webp`) are drawn in `docs/art/covers.html`, as 1200 by 1200 images with a transparent background. They show invented app screens in the site colors, with no real brands. The same drawings are cut into layers in `public/art/store/` and the other three folders. The site shows the layers. The whole pictures are for search engines and for browsers without WebGL.
 - The share picture (`public/social/home.jpg`) is drawn in `docs/art/social.html`, as a 1200 by 630 image with the character.
 - The line drawings in `public/art/lines/` are the pictures from `public/art/` with only their edges kept, in the accent color. Blueprint mode shows them.
 - The tab icon (`src/app/icon.png`) and the phone home screen icon (`src/app/apple-icon.png`) show the logo on the page background.
@@ -141,7 +150,7 @@ A button on each project picture swaps the picture for a small demo. The cross b
 Target: WCAG 2.2 level AA, with one known exception: criterion 2.2.2 asks for a way on the page to pause movement that runs by itself.
 
 - Text contrast of at least 4.5:1
-- Everything works with a keyboard, and focus is always visible, including on stacked cards
+- Everything works with a keyboard, and focus is always visible, including on project screens that were covered: tabbing to one scrolls back to it
 - A skip link, correct landmarks and headings in order
 - Useful alternative text on screenshots
 - Touch targets of at least 44px for main actions

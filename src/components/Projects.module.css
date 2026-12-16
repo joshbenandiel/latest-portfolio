@@ -1,47 +1,110 @@
 .section {
-  display: grid;
-  gap: var(--space-48);
-  padding-block: var(--space-96);
+  padding-bottom: var(--space-48);
+  overflow-x: clip;
 }
 
+/* A label above the first project. The projects start right away, without a screen for the title. */
 .heading {
-  display: grid;
-  gap: var(--space-12);
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--size-body);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
-.heading p {
+:root[data-blueprint] .heading {
+  color: var(--text);
+  -webkit-text-stroke: 0;
+}
+
+.note {
+  padding-top: var(--space-24);
   color: var(--muted);
+  font-size: var(--size-small);
 }
 
-.stack {
-  display: grid;
-  gap: var(--space-24);
+/*
+ * --travel is how many screens a scene takes to scroll through: one to arrive, then a pause,
+ * then one to be covered. --moved counts them. Without --progress it stops in the pause.
+ */
+.scene {
+  --travel: 1.4;
+  --moved: calc(var(--progress, 1.36 / var(--travel)) * var(--travel));
+  --missing: calc(1 - clamp(0, var(--moved), 1));
+  --apart: calc(var(--missing) * var(--missing));
+  --lift: max(var(--apart), clamp(0, (var(--moved) - 1) / 0.6, 1));
+  --side: 1;
+
+  padding-bottom: var(--space-16);
+}
+
+.scene:nth-child(even) {
+  --side: -1;
 }
 
 .card {
   position: relative;
-  display: grid;
-  gap: var(--space-24);
-  padding: var(--space-16);
-  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: radial-gradient(
+      circle at var(--glow, 75%) 40%,
+      color-mix(in oklab, var(--tone) var(--glow-strength, 34%), transparent),
+      transparent 60%
+    )
+    color-mix(in oklab, var(--tone) 22%, var(--bg));
+  overflow: clip;
 }
 
-.details {
+.card[data-color="violet"] {
+  --tone: var(--clay-violet);
+  --tone-2: var(--clay-blue);
+}
+
+.card[data-color="blue"] {
+  --tone: var(--clay-blue);
+  --tone-2: var(--clay-violet);
+}
+
+/* Teal is the brightest color, so it glows less to keep the text readable. */
+.card[data-color="teal"] {
+  --glow-strength: 20%;
+  --tone: var(--clay-teal);
+  --tone-2: var(--clay-blue);
+}
+
+.card[data-color="indigo"] {
+  --tone: color-mix(in oklab, var(--clay-violet), var(--clay-blue));
+  --tone-2: var(--clay-teal);
+}
+
+.content {
   display: grid;
-  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-24);
+  padding-block: var(--space-32);
+}
+
+.intro {
+  display: grid;
   gap: var(--space-16);
-  padding: var(--space-8);
 }
 
 .title {
   font-size: var(--size-statement);
 }
 
+.summary {
+  max-width: 34ch;
+}
+
+.art {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+}
+
 .facts {
   display: grid;
-  gap: var(--space-12);
+  gap: var(--space-16);
 }
 
 .facts dt {
@@ -50,31 +113,134 @@
   font-weight: 500;
 }
 
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.stack dt {
+  width: 100%;
+}
+
+.stack dd {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid color-mix(in oklab, var(--tone) 45%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, var(--bg) 55%, transparent);
+  font-size: var(--size-small);
+  line-height: 1.4;
+}
+
 @media (min-width: 768px) {
-  .card {
-    grid-template-columns: 2fr 3fr;
-    min-height: max(460px, min(70svh, 600px));
+  .facts {
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-48);
   }
 
-  /* The text sets the height, and the artwork fills it. */
-  .card > :last-child {
-    contain: size;
-  }
-
-  .details {
-    align-content: space-between;
-    padding: var(--space-24);
+  .stack {
+    grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .item {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-16) + var(--index) * var(--space-16));
+@media (min-width: 1024px) {
+  .tag {
+    top: var(--header-height);
   }
 
+  .content {
+    grid-template: "intro art" 1fr "facts art" auto / minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-24) var(--space-48);
+    min-height: 100svh;
+    padding-block: calc(var(--header-height) + var(--space-32)) var(--space-48);
+  }
+
+  .scene:nth-child(even) .content {
+    grid-template-areas: "art intro" "art facts";
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .scene:nth-child(even) .card {
+    --glow: 25%;
+  }
+
+  .intro {
+    grid-area: intro;
+    align-content: start;
+  }
+
+  .art {
+    grid-area: art;
+    align-self: center;
+    height: min(100svh - var(--header-height) - var(--space-64), 680px);
+  }
+
+  .facts {
+    grid-area: facts;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-24);
+  }
+}
+
+/* An empty drawing sheet, which still hides the scene below it. */
+:root[data-blueprint] .card {
+  background: var(--surface);
+}
+
+/* Tall screens have room for a larger title. */
+@media (min-width: 1280px) and (min-height: 840px) {
+  .title {
+    font-size: var(--size-title);
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .scene {
+    --travel: 2.6;
+
+    height: calc(var(--travel) * 100svh);
+    margin-bottom: -100svh;
+    padding: 0;
+    scroll-margin-top: calc(-20svh - var(--header-height));
+  }
+
+  .scene:last-child {
+    --travel: 1.6;
+
+    margin-bottom: 0;
+  }
+
+  .section {
+    scroll-margin-top: calc(-20svh - var(--header-height));
+  }
+
+  /* Rises like a page being lifted, then sinks back under the next one. */
   .card {
-    transform: scale(calc(1 - var(--progress, 0) * 0.06));
-    transform-origin: top;
+    --under: clamp(0, var(--moved) - 1.6, 1);
+
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    transform: perspective(160svh) translateY(calc(var(--under) * -6svh)) rotateX(calc(var(--missing) * 24deg))
+      scale(calc(1 - var(--under) * 0.1));
+    transform-origin: 50% 100%;
+  }
+
+  .card::after {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    background: var(--bg);
+    content: "";
+    opacity: calc(var(--under) * 0.7);
+    pointer-events: none;
+  }
+
+  .intro {
+    transform: translateX(calc(var(--side) * var(--apart) * 6vw));
+  }
+
+  .facts {
+    transform: translateX(calc(var(--side) * var(--apart) * 12vw));
   }
 }

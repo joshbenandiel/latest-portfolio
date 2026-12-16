@@ -1,0 +1,90 @@
+/* Phones and tablets have no room for it in the header, and scroll through the projects normally. */
+.dock {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .dock {
+    position: fixed;
+    z-index: 11;
+    top: 0;
+    left: 46%;
+    display: block;
+    opacity: 0;
+    transform: translate(-50%, calc(-1 * var(--space-16)));
+    transition:
+      opacity 300ms,
+      transform 300ms ease-out,
+      visibility 300ms;
+    visibility: hidden;
+  }
+
+  .dock[data-shown="true"] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
+
+  .dock ul {
+    display: flex;
+    align-items: center;
+    height: var(--header-height);
+  }
+
+  .dock a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding-inline: var(--space-8);
+    color: var(--text);
+    font-size: var(--size-small);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .dock img {
+    width: var(--space-24);
+    opacity: 0.55;
+    transition:
+      opacity 150ms,
+      transform 300ms ease-out;
+  }
+
+  .dock a:hover img,
+  .dock a[aria-current] img {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+
+  .dock a:hover {
+    color: var(--accent);
+  }
+
+  /* Closed to zero width, but still read out. */
+  .label {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 300ms ease-out;
+  }
+
+  .label > span {
+    overflow: hidden;
+  }
+
+  .label > span::before {
+    display: inline-block;
+    width: var(--space-12);
+    content: "";
+  }
+}
+
+@media (min-width: 1280px) {
+  .dock {
+    left: 50%;
+  }
+
+  .dock a[aria-current] .label {
+    grid-template-columns: 1fr;
+  }
+}

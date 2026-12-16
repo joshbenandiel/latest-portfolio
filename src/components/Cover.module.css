@@ -1,45 +1,146 @@
+/*
+ * The picture of a project, in layers. Two numbers from Projects.module.css move it:
+ * --apart goes from 1 to 0 while the parts fly together, and
+ * --lift goes from 0 to 1 while pieces of the app rise out of its screen.
+ * Sizes are in cqw, so 100cqw is the width of the picture.
+ */
+@property --lean-x {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+@property --lean-y {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
 .cover {
   display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   min-height: 0;
-  border-radius: var(--space-24);
-  overflow: hidden;
 }
 
-.cover[data-panel="violet"] {
-  background: linear-gradient(135deg in oklab, var(--clay-violet), color-mix(in oklab, var(--clay-violet), var(--clay-teal) 75%));
+/* While a demo is loading */
+.cover:empty {
+  aspect-ratio: 1;
 }
 
-.cover[data-panel="blue"] {
-  background: linear-gradient(135deg in oklab, var(--clay-blue), color-mix(in oklab, var(--clay-blue), var(--clay-violet) 60%));
+.stage {
+  container-type: inline-size;
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
 }
 
-.cover[data-panel="teal"] {
-  background: linear-gradient(225deg in oklab, var(--clay-teal), color-mix(in oklab, var(--clay-teal), var(--clay-violet) 75%));
+/* The light behind the app */
+.stage::before {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: linear-gradient(135deg in oklab, var(--tone), var(--tone-2));
+  content: "";
+  transform: scale(calc(1 - var(--apart) * 0.7 + var(--lift) * 0.08));
 }
 
-.art,
-.play {
-  grid-area: 1 / 1;
+.space {
+  position: absolute;
+  inset: 0;
+  perspective: 200cqw;
 }
 
-.art {
-  min-height: 0;
-  transition: transform 300ms ease-out;
+.set,
+.window {
+  transform-style: preserve-3d;
 }
 
-article:hover > .cover .art {
-  transform: scale(1.06) rotate(-3deg);
+.set {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(calc((var(--lean-x) * 9 + var(--side) * (0.5 - var(--lift)) * 12) * 1deg))
+    rotateX(calc(var(--lean-y) * -7deg));
+  transition:
+    --lean-x 300ms ease-out,
+    --lean-y 300ms ease-out;
+}
+
+.layer {
+  position: absolute;
+  max-width: none;
+}
+
+.window {
+  position: absolute;
+  top: 14.6%;
+  left: 4.2%;
+  width: 84.2%;
+  height: 60.8%;
+  transform: translate3d(calc(var(--apart) * -22cqw), calc(var(--apart) * 26cqw), calc(var(--apart) * -50cqw))
+    rotateX(calc(7deg + var(--apart) * 48deg)) rotateY(calc(13deg + var(--apart) * 30deg))
+    rotateZ(calc(-2deg - var(--apart) * 14deg));
+}
+
+.screen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.5cqw;
+  box-shadow: 0 4cqw 6cqw -1cqw color-mix(in oklab, var(--bg) 65%, transparent);
+}
+
+.piece {
+  transform: translate3d(
+    calc(var(--x) * var(--lift) * 1cqw),
+    calc(var(--y) * var(--lift) * 1cqw),
+    calc((var(--z) * var(--lift) + 0.2) * 1cqw)
+  );
+}
+
+.phone {
+  top: 32.9%;
+  left: 66.2%;
+  width: 29.2%;
+  height: 59.2%;
+  border-radius: 4.8cqw;
+  box-shadow: 0 4cqw 6cqw -1cqw color-mix(in oklab, var(--bg) 65%, transparent);
+  transform: translate3d(calc(var(--side) * var(--apart) * 34cqw), calc(var(--apart) * 48cqw), calc(26cqw - var(--apart) * 10cqw))
+    rotateX(5deg) rotateY(calc(-13deg - var(--apart) * 50deg)) rotateZ(calc(4deg + var(--apart) * 24deg)) scale(0.87);
+}
+
+.lowOrb,
+.highOrb {
+  border-radius: 2.8cqw;
+}
+
+.lowOrb {
+  top: 74.8%;
+  left: 5.8%;
+  width: 11.5%;
+  height: 11.5%;
+  transform: translate3d(calc(var(--apart) * -40cqw), calc(var(--apart) * 20cqw - var(--lift) * 4cqw), 22cqw)
+    rotate(calc(-10deg - var(--apart) * 160deg + var(--lift) * 16deg));
+}
+
+.highOrb {
+  top: 15.8%;
+  left: 83.2%;
+  width: 9.3%;
+  height: 9.3%;
+  transform: translate3d(calc(var(--side) * var(--apart) * 36cqw), calc(var(--apart) * -30cqw + var(--lift) * 3cqw), 16cqw)
+    rotate(calc(11deg + var(--apart) * 160deg - var(--lift) * 18deg));
 }
 
 .play {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  place-self: end center;
+  justify-self: start;
   gap: var(--space-12);
-  min-height: var(--touch-target);
-  margin-bottom: var(--space-16);
+  min-height: var(--space-48);
   padding: var(--space-8) var(--space-24);
   border: 1px solid var(--accent);
   border-radius: var(--radius);
@@ -65,4 +166,33 @@ article:hover > .cover .art {
 .play:hover {
   color: var(--accent);
   transform: scale(1.05);
+}
+
+@media (min-width: 1024px) {
+  .cover {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .stage,
+  .play {
+    grid-area: 1 / 1;
+  }
+
+  .stage {
+    width: min(100%, 78svh);
+    max-width: none;
+  }
+
+  .play {
+    place-self: end center;
+  }
+}
+
+:root[data-blueprint] .stage::before {
+  border: 1px solid var(--border);
+  background: none;
+}
+
+:root[data-blueprint] .layer {
+  box-shadow: none;
 }
