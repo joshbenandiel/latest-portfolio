@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Cover } from "@/components/Cover";
-import { ROUTE } from "@/constants/routes";
-import { PROJECT_PAGE } from "@/constants/text";
+import { ROUTE, SHARE_IMAGE } from "@/constants/routes";
+import { PROJECT_PAGE, SHARE } from "@/constants/text";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,7 +19,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  return { title: project?.title, description: project?.summary };
+  if (!project) return {};
+  const { title, summary, platforms } = project;
+  return pageMetadata({
+    title,
+    description: summary,
+    path: ROUTE.project(slug),
+    image: { url: SHARE_IMAGE.project(slug), alt: SHARE.project(title, platforms) },
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {

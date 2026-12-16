@@ -1,3 +1,6 @@
+/** The public address of the site, used in share previews, the sitemap and search results. */
+export const SITE_URL = "https://joshjacinto.dev";
+
 /** Ids of page sections, shared by the elements and the links to them. */
 export const SECTION_ID = {
   main: "main",
@@ -8,10 +11,17 @@ export const SECTION_ID = {
 
 export const ROUTE = {
   home: "/",
+  sitemap: "/sitemap.xml",
   projects: `/#${SECTION_ID.projects}`,
   about: `/#${SECTION_ID.about}`,
   contact: `/#${SECTION_ID.contact}`,
   project: (slug: string) => `/projects/${slug}`,
+} as const;
+
+/** Pictures shown when a page is shared, 1200 by 630. Drawn in docs/art/social.html. */
+export const SHARE_IMAGE = {
+  home: "/social/home.jpg",
+  project: (slug: string) => `/social/${slug}.jpg`,
 } as const;
 
 /** Ways to reach the owner. These are public. */

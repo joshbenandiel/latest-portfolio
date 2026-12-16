@@ -4,10 +4,22 @@
  */
 
 export const SITE = {
-  title: "Josh Jacinto, frontend developer",
-  description: "Josh Jacinto is a frontend developer who builds web and mobile apps.",
+  title: "Josh Jacinto | Frontend developer for web and mobile apps",
+  /** Search results cut this off after about 155 characters. */
+  description:
+    "Josh Jacinto is a frontend developer building web and mobile apps with React, Next.js and React Native. See selected projects, skills and experience.",
   ownerName: "Josh Jacinto",
+  jobTitle: "Frontend developer",
+  employer: "Sovrun",
+  language: "en",
+  locale: "en_US",
   firstName: "Josh",
+} as const;
+
+/** Describes the pictures shown when a page is shared. */
+export const SHARE = {
+  home: "Josh Jacinto, frontend developer for web and mobile apps, drawn as an anime character typing on a glowing keyboard",
+  project: (title: string, platforms: string) => `${title} by Josh Jacinto. ${platforms}.`,
 } as const;
 
 export const NAV = {

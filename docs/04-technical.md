@@ -96,8 +96,9 @@ Measure the first five on the production build, not the development server.
 
 - A unique title and description on every page
 - Canonical URL, sitemap and `robots.txt`
-- Social preview image, 1200 by 630
-- `Person` structured data on the home page
+- Social preview image, 1200 by 630, for the home page and each project (`src/lib/metadata.ts`)
+- `Person` structured data on the home page (`src/components/OwnerData.tsx`)
+- The public address is `SITE_URL` in `src/constants/routes.ts`. Change it there if the site moves to another domain
 
 ## Security and privacy
 

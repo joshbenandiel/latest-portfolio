@@ -108,8 +108,10 @@ Both fonts are open source and served from our own site. Body text is at most 60
 
 ## Generated images
 
-- The project pictures (`store.webp`, `social.webp`, `games.webp` and `property.webp`) are drawn in `docs/art/covers.html`, as 1200 by 1200 images with a transparent background. They show invented app screens in the site colors, with no real brands.`src/app/icon.png`) shows the logo on the page background.
-- The images in `public/art/` and `src/app/icon.png` do not update by themselves. Render them again whenever an object, the character or their colors change.
+- The project pictures (`store.webp`, `social.webp`, `games.webp` and `property.webp`) are drawn in `docs/art/covers.html`, as 1200 by 1200 images with a transparent background. They show invented app screens in the site colors, with no real brands.
+- The share pictures (`public/social/`) are drawn in `docs/art/social.html`, as 1200 by 630 images: one for the home page with the character, and one per project with its cover. A new project needs one too.
+- The tab icon (`src/app/icon.png`) and the phone home screen icon (`src/app/apple-icon.png`) show the logo on the page background.
+- The images in `public/art/`, `public/social/` and the icons in `src/app/` do not update by themselves. Render them again whenever an object, the character or their colors change.
 - Live scenes stop drawing when scrolled out of view.
 ## Motion
 

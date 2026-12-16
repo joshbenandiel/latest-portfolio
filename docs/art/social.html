@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  Source of the pictures shown when a page is shared: public/social/*.jpg.
+  Each .scene is one 1200 by 630 image, named by its id.
+  Words are copied from src/constants/text.ts and src/content/projects.ts, colors from src/styles/tokens.css.
+  Render them again when a project, its cover, the character or the logo changes.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share pictures</title>
+<style>
+:root {
+  --bg: #0c1424; --surface: #141e35; --border: #283854; --text: #eef4fc; --muted: #a0b2cf;
+  --violet: #9b72f0; --blue: #4b8ff2; --teal: #4fdde4;
+  --gradient: linear-gradient(100deg in oklab, var(--teal), var(--blue) 50%, var(--violet));
+}
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; color: var(--text); font: 600 30px/1.3 "Instrument Sans", sans-serif; }
+.scene {
+  position: relative; width: 1200px; height: 630px; overflow: hidden; padding: 56px 64px;
+  display: flex; flex-direction: column; align-items: flex-start;
+  background:
+    radial-gradient(700px 520px at 100% 0%, color-mix(in oklab, var(--violet) 42%, transparent), transparent 75%),
+    radial-gradient(700px 520px at 0% 100%, color-mix(in oklab, var(--teal) 30%, transparent), transparent 75%),
+    var(--bg);
+}
+h1 { font: 800 92px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; }
+.grow { margin-block: auto; display: grid; gap: 24px; justify-items: start; }
+.name { padding-bottom: 8px; font-size: 128px; line-height: .92; background: var(--gradient); background-clip: text; color: transparent; }
+.lead { font-size: 40px; }
+.muted { color: var(--muted); }
+.pills { display: flex; gap: 12px; }
+.pills span { padding: 8px 22px; border: 2px solid var(--border); border-radius: 32px; background: var(--surface); font-size: 25px; white-space: nowrap; }
+.by { display: flex; align-items: center; gap: 16px; font: 700 32px/1 "Bricolage Grotesque", sans-serif; }
+.by img { height: 56px; }
+img { display: block; }
+.person { position: absolute; right: -10px; bottom: -22px; width: 640px; }
+.float { position: absolute; }
+.glow { position: absolute; right: 20px; top: 20px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--blue) 45%, transparent), transparent); }
+.project h1 { max-width: 560px; font-size: 84px; }
+.panel { position: absolute; right: 40px; top: 40px; width: 510px; height: 550px; border-radius: 32px; overflow: hidden; display: grid; place-items: center; }
+.panel img { width: 490px; max-width: none; }
+.violet { background: linear-gradient(135deg in oklab, var(--violet), color-mix(in oklab, var(--violet), var(--teal) 75%)); }
+.blue { background: linear-gradient(135deg in oklab, var(--blue), color-mix(in oklab, var(--blue), var(--violet) 60%)); }
+.teal { background: linear-gradient(225deg in oklab, var(--teal), color-mix(in oklab, var(--teal), var(--violet) 75%)); }
+</style>
+</head>
+<body>
+<div class="scene" id="home">
+  <div class="glow"></div>
+  <img class="person" src="../../public/art/character.webp" alt="">
+  <img class="float" style="right:540px;top:56px;width:92px" src="../../public/art/cube-teal.webp" alt="">
+  <img class="float" style="right:48px;top:64px;width:104px" src="../../public/art/code.webp" alt="">
+  <div class="by"><img src="../../public/art/logo.webp" alt=""></div>
+  <div class="grow">
+    <h1 class="name">Josh<br>Jacinto</h1>
+    <div><p class="lead">Frontend developer</p><p class="muted">Web and mobile apps</p></div>
+  </div>
+  <div class="pills"><span>React</span><span>Next.js</span><span>React Native</span></div>
+</div>
+<div class="scene project" id="online-store">
+  <div class="by"><img src="../../public/art/logo.webp" alt="">Josh Jacinto</div>
+  <div class="grow">
+    <h1>Online drinks store</h1>
+    <p class="muted">Web, iOS and Android</p>
+  </div>
+  <div class="pills"><span>Next.js</span><span>React Native</span><span>TypeScript</span></div>
+  <div class="panel violet"><img src="../../public/art/store.webp" alt=""></div>
+</div>
+<div class="scene project" id="live-social-app">
+  <div class="by"><img src="../../public/art/logo.webp" alt="">Josh Jacinto</div>
+  <div class="grow">
+    <h1>Live social app</h1>
+    <p class="muted">Web, iOS, Android and Telegram</p>
+  </div>
+  <div class="pills"><span>Next.js</span><span>React Native</span><span>Agora</span></div>
+  <div class="panel blue"><img src="../../public/art/social.webp" alt=""></div>
+</div>
+<div class="scene project" id="betting-games">
+  <div class="by"><img src="../../public/art/logo.webp" alt="">Josh Jacinto</div>
+  <div class="grow">
+    <h1>Betting games</h1>
+    <p class="muted">Web, on phones and desktops</p>
+  </div>
+  <div class="pills"><span>Next.js</span><span>TypeScript</span><span>Zustand</span></div>
+  <div class="panel teal"><img src="../../public/art/games.webp" alt=""></div>
+</div>
+<div class="scene project" id="property-listings">
+  <div class="by"><img src="../../public/art/logo.webp" alt="">Josh Jacinto</div>
+  <div class="grow">
+    <h1>Property listings</h1>
+    <p class="muted">Web, iOS and Android</p>
+  </div>
+  <div class="pills"><span>Next.js</span><span>React Native</span><span>Firebase</span></div>
+  <div class="panel violet"><img src="../../public/art/property.webp" alt=""></div>
+</div>
+</body>
+</html>
