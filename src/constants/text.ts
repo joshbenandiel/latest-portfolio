@@ -3,6 +3,8 @@
  * Anything in [brackets] is a placeholder to replace with real information.
  */
 
+import type { Home } from "@/content/demos";
+
 export const SITE = {
   title: "Josh Jacinto | Frontend developer for web and mobile apps",
   /** Search results cut this off after about 155 characters. */
@@ -71,6 +73,22 @@ export const BLUEPRINT = {
       about: "Cards stack on top of each other with sticky positioning. On phones they are a plain list.",
       tools: ["React", "CSS"],
     },
+    DrinkStore: {
+      about: "The cart is a list of drinks. Each one added to the list flies along a curve from the shelf to the next free place in the crate.",
+      tools: ["React", "Three.js", "React Three Fiber", "TypeScript"],
+    },
+    VoiceRoom: {
+      about: "The guests follow a script. Two sine waves move the mouth and the ring of whoever is talking, so it looks like speech.",
+      tools: ["React", "Three.js", "React Three Fiber", "TypeScript"],
+    },
+    HomeFinder: {
+      about: "The filters give every home a yes or no. The 3D map only gets that list, and each home eases up or down to match it.",
+      tools: ["React", "Three.js", "React Three Fiber", "TypeScript"],
+    },
+    HorseRace: {
+      about: "The result is drawn at the start. After that, one formula turns the time into a place on the track, so the 3D scene and the progress bars always agree.",
+      tools: ["React", "Three.js", "React Three Fiber", "TypeScript"],
+    },
     Process: {
       about: "Eight blocks fly between three layouts: the design, the code and the finished app. Each block knows its place in all of them.",
       tools: ["Three.js", "React Three Fiber", "TypeScript"],
@@ -96,6 +114,80 @@ export const WORK = {
   role: "Role",
   platforms: "Platforms",
   stack: "Stack",
+  /** The keys are the values of Demo. */
+  play: {
+    drinkStore: "Fill a crate",
+    voiceRoom: "Join the room",
+    horseRace: "Play a quick race",
+    homeFinder: "Find a home",
+  },
+  loading: "Loading the demo",
+} as const;
+
+/** Shared by the demos. Each demo also has a note, which must keep saying what is not real. */
+export const DEMO = {
+  close: "Close the demo",
+} as const;
+
+export const STORE = {
+  ask: "Pick your drinks",
+  added: (name: string) => `${name} added`,
+  full: "That’s a full crate!",
+  ordered: (count: number) => (count === 1 ? "1 drink on its way!" : `${count} drinks on their way!`),
+  price: (price: number, count: number) => (count > 0 ? `$${price} × ${count}` : `$${price}`),
+  add: "+",
+  order: (total: number) => `Order $${total}`,
+  note: "A demo made for this site. Nothing is really ordered.",
+} as const;
+
+/** `guests` and `seat` follow SEATS in src/content/demos.ts. */
+export const ROOM = {
+  joined: "You joined the room",
+  guests: ["Pixel", "You", "Nova", "Byte"],
+  talk: [
+    { seat: 0, says: "Welcome in! Can you hear us?" },
+    { seat: 3, says: "Loud and clear." },
+    { seat: 2, says: "Send a reaction, don’t be shy." },
+    { seat: 0, says: "My cat just joined the call." },
+    { seat: 3, says: "Is your cat muted?" },
+    { seat: 2, says: "The cat is never muted." },
+  ],
+  reactions: { heart: "Heart", star: "Star", note: "Music", spark: "Sparkle" },
+  sent: {
+    heart: "You sent a heart",
+    star: "You sent a star",
+    note: "You sent some music",
+    spark: "You sent a sparkle",
+  },
+  count: (count: number) => `Reactions: ${count}`,
+  note: "A demo made for this site. The guests follow a script.",
+} as const;
+
+export const FINDER = {
+  found: (count: number, total: number) =>
+    count === 0 ? "No homes match. Try a higher price." : `${count} of ${total} homes ${count === 1 ? "matches" : "match"}`,
+  home: ({ kind, bedrooms, price }: Home) =>
+    `${bedrooms}-bedroom ${kind}, $${price}k`,
+  upTo: (price: number) => `Up to $${price}k`,
+  bedrooms: "Bedrooms",
+  any: "Any",
+  orMore: (bedrooms: number) => `${bedrooms}+`,
+  show: "Show me one",
+  next: "Next home",
+  note: "A demo made for this site. The homes are made up.",
+} as const;
+
+/** The points have no value, and the note must keep saying that no money is involved. */
+export const RACE = {
+  ask: "Which horse will win?",
+  cheer: (name: string) => `Go, ${name}!`,
+  won: (name: string, points: number) => `${name} wins! +${points} points`,
+  lost: (name: string) => `${name} wins. Try again!`,
+  places: ["1st", "2nd", "3rd", "4th"],
+  prize: (points: number) => `${points} points`,
+  points: (points: number) => `Points: ${points}`,
+  note: "A demo made for this site. Free to play, no real money.",
+  again: "Race again",
 } as const;
 
 export const PROCESS = {

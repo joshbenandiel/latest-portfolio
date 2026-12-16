@@ -96,6 +96,22 @@ Both fonts are open source and served from our own site. Body text is at most 60
 - The envelope in the contact section follows the form (`src/components/three/LetterStory.tsx`). It starts closed, opens after the first answer, and its letter is written as questions are answered. Opening the email closes it and sends it flying, then a new one takes its place. A chat bubble, a website and a phone circle it, and the scene leans toward the mouse. It is decoration: the form says everything in text.
 - Phones get still images that float gently. Reduced-motion visitors get still images that do not move. Browsers without WebGL get still images.
 
+## Project demos
+
+A button on each project picture swaps the picture for a small demo. The cross brings the picture back.
+
+| Card | Demo |
+| --- | --- |
+| Online drinks store | Drinks fly from the shelf into a crate that holds six. Ordering sends the crate off, and an empty one comes in |
+| Live social app | A voice room with three scripted guests. Reactions float up from the visitor, and everyone hops |
+| Betting games | Pick one of four horses and watch a race of about 10 seconds. The least likely horses earn the most points. Nothing can be lost |
+| Property listings | A map of nine homes. Homes that do not match the price and bedrooms sink into the ground. A button flies to the matching homes, one by one |
+
+- All demos share one frame: a message, the 3D scene, large controls, and a note with a button or a total (`src/components/demos/DemoPanel.tsx`).
+- The controls are ordinary buttons and a slider, so everything works with a keyboard and the 3D scene is only a picture of the result.
+- Unlike the other 3D scenes, they also run on phones, because the visitor asked for them. With reduced motion, everything jumps to its result. Without WebGL, the project picture takes the place of the scene and the controls still work.
+- A demo pauses while it is off the screen or under another card.
+
 ## Blueprint mode
 
 - The switch turns the finished page into a blueprint: a grid, outlined titles, thin boxes around text, and pictures, 3D objects and the character drawn as lines. A line of light sweeps down the screen while it changes. With reduced motion, or in browsers without view transitions, it changes at once.

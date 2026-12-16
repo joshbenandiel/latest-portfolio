@@ -56,6 +56,8 @@ The projects show the stack. They describe the kind of product and do not name t
 
 The pictures are illustrations with invented screens, and the projects section says so. Their source is `docs/art/covers.html`. Use real screenshots only with permission.
 
+Each card also opens a small demo. The texts are in `STORE`, `ROOM`, `RACE` and `FINDER` in `src/constants/text.ts`, and the drinks, guests, horses and homes are in `src/content/demos.ts`. All of them are made up. The demos were made for this site and are not parts of the client projects. The note below each demo must keep saying that it is a demo, and what is not real about it.
+
 Optional, and useful to clients: one true result per project, with a number if there is one.
 ## About
 

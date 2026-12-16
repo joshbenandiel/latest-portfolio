@@ -27,9 +27,10 @@ portfolio/
     app/                Layout, home page, not-found
     components/         One file per section, plus Header, Character, Holograms and Cover
     components/character/  The shader that animates the illustration
+    components/demos/   The demos in the project cards: their shared panel, controls and rules
     components/three/   3D scenes, objects and lighting
     constants/          text.ts: interface text; routes.ts: links and section ids; media.ts: media queries
-    content/            projects.ts: project type and data
+    content/            projects.ts: project type and data; demos.ts: what the demos show
     hooks/              Scroll progress, media queries, when to run 3D
     styles/             tokens.css, global.css
   out/                  Production build, not committed
@@ -69,6 +70,7 @@ The type is in `src/content/projects.ts`. The build fails if a field is missing.
 | `stack` | list of tool names |
 | `cover`, `coverAlt` | image path, and a description of it |
 | `panel` | color behind the image |
+| `demo` | the demo that opens from the image |
 
 Static export has no image optimizer, so images must be resized and compressed before they are added.
 ## Scroll effects
@@ -76,6 +78,12 @@ Static export has no image optimizer, so images must be resized and compressed b
 `useScrollProgress` writes a number from 0 to 1 to the `--progress` CSS variable, and the styles do the rest. No animation library is used. Styles must look finished when `--progress` is missing, because reduced-motion visitors never get it.
 
 Animation that runs by itself must be off with reduced motion, and 3D scenes must stop drawing when scrolled out of view. Scenes must never create shapes or redraw textures while running: only move, turn and scale what exists. The character follows the same rule: its pictures are loaded once and only numbers change per frame. CSS animations are turned off for reduced motion in `global.css`.
+
+## Demos
+
+- A demo is listed in `Demo` in `src/content/projects.ts` and in `DEMOS` in `src/components/Playable.tsx`. Its code, and Three.js on phones, only load after the visitor opens it.
+- `useDemo` decides when a demo may move, `DemoPanel` draws its frame, and `DemoCanvas` holds its 3D scene. The state lives in the panel, and the scene only follows it.
+- The horse race draws its result at the start. Everything on screen follows from the time (`distanceAt` in `src/components/demos/race.ts`), so pausing needs no extra code.
 
 ## Quality targets
 

@@ -18,6 +18,11 @@
   background: linear-gradient(225deg in oklab, var(--clay-teal), color-mix(in oklab, var(--clay-teal), var(--clay-violet) 75%));
 }
 
+.art,
+.play {
+  grid-area: 1 / 1;
+}
+
 .art {
   min-height: 0;
   transition: transform 300ms ease-out;
@@ -25,4 +30,39 @@
 
 article:hover > .cover .art {
   transform: scale(1.06) rotate(-3deg);
+}
+
+.play {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  place-self: end center;
+  gap: var(--space-12);
+  min-height: var(--touch-target);
+  margin-bottom: var(--space-16);
+  padding: var(--space-8) var(--space-24);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 150ms,
+    transform 150ms;
+}
+
+/* A play triangle */
+.play::before {
+  width: var(--space-12);
+  height: var(--space-16);
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+}
+
+.play:hover {
+  color: var(--accent);
+  transform: scale(1.05);
 }

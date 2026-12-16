@@ -30,6 +30,7 @@ The primary audience is **anyone who needs a frontend developer now**, as an emp
 - Four featured projects, as cards on the home page. Their separate pages were removed on 16 December 2026, so that the site is one page
 - Contact form with two questions to tap. It writes a message that can be edited, and opens the visitor's email app. It needs no backend. Added on 16 December 2026
 - Blueprint mode: a switch that turns the page into a blueprint and shows the real code behind each part. It proves the skill instead of claiming it. Added on 16 December 2026
+- A small demo in each project card: fill a crate with drinks, join a voice room, watch a horse race, find a home. They are made for this site and labelled as demos. Nothing is sold, sent or stored, and the race uses points with no value, never money. Added on 16 December 2026
 - Custom 404 page
 
 **Not included, and why**

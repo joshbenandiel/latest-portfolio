@@ -75,8 +75,57 @@ export function Cursor({ color }: { color: Clay }) {
   return <Extruded shape={CURSOR} depth={0.14} color={color} />;
 }
 
+type CylinderProps = { radius: number; height: number; at: Triple; color: Clay };
+
+export function Cylinder({ radius, height, at, color }: CylinderProps) {
+  return (
+    <mesh position={at} castShadow receiveShadow>
+      <cylinderGeometry args={[radius, radius, height, 40]} />
+      <Material color={color} />
+    </mesh>
+  );
+}
+
+type ConeProps = CylinderProps & { /** 4 makes a roof. */ sides?: number; /** The point is at the bottom. */ down?: boolean };
+
+export function Cone({ radius, height, at, color, sides = 32, down = false }: ConeProps) {
+  return (
+    <mesh position={at} rotation={[down ? Math.PI : 0, Math.PI / 4, 0]} castShadow receiveShadow>
+      <coneGeometry args={[radius, height, sides]} />
+      <meshStandardMaterial color={useClay()[color]} roughness={0.45} flatShading={sides < 8} />
+    </mesh>
+  );
+}
+
+/** A ring that faces the camera. `half` keeps the upper part only. */
+export function Ring({ radius, thickness, color, half = false }: { radius: number; thickness: number; color: Clay; half?: boolean }) {
+  return (
+    <mesh castShadow>
+      <torusGeometry args={[radius, thickness, 12, 48, half ? Math.PI : Math.PI * 2]} />
+      <Material color={color} />
+    </mesh>
+  );
+}
+
+export const HEART = new Shape()
+  .moveTo(0, -0.46)
+  .bezierCurveTo(-0.3, -0.22, -0.52, -0.04, -0.52, 0.18)
+  .bezierCurveTo(-0.52, 0.48, -0.14, 0.52, 0, 0.24)
+  .bezierCurveTo(0.14, 0.52, 0.52, 0.48, 0.52, 0.18)
+  .bezierCurveTo(0.52, -0.04, 0.3, -0.22, 0, -0.46) as Shape;
+
+/** A solid made by spinning an outline. */
+export function Spun({ outline, color }: { outline: Vector2[]; color: Clay }) {
+  return (
+    <mesh castShadow receiveShadow>
+      <latheGeometry args={[outline, 40]} />
+      <Material color={color} />
+    </mesh>
+  );
+}
+
 /** A smooth outline through [radius, height] points, for spinning into a solid. */
-function profile(points: [number, number][]) {
+export function profile(points: [number, number][]) {
   return new SplineCurve(points.map(([x, y]) => new Vector2(x, y))).getPoints(40);
 }
 

@@ -1,0 +1,10 @@
+/* How far the horse has run */
+.runner::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--space-4);
+  background: var(--color);
+  content: "";
+  transform: scaleX(var(--run, 0));
+  transform-origin: left;
+}

@@ -1,0 +1,256 @@
+.panel {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--space-12);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-12);
+  border: 1px solid var(--border);
+  border-radius: var(--space-24);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: var(--touch-target);
+  padding-left: var(--space-8);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--size-body);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Focused by code when the demo opens, not by the visitor. */
+.message:focus {
+  outline: none;
+}
+
+.close {
+  position: relative;
+  flex: none;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* A cross */
+.close::before,
+.close::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(50% - var(--space-8));
+  width: var(--space-16);
+  height: 2px;
+  background: currentcolor;
+  content: "";
+  rotate: 45deg;
+}
+
+.close::after {
+  rotate: -45deg;
+}
+
+.close:hover {
+  color: var(--accent);
+}
+
+/* An evening sky. Everything in front of it is drawn in 3D. */
+.scene {
+  position: relative;
+  min-height: 210px;
+  border-radius: var(--space-16);
+  background: linear-gradient(in oklab, var(--clay-ink), color-mix(in oklab, var(--clay-violet), var(--clay-ink) 45%));
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+/* What is said in the scene */
+.caption {
+  position: absolute;
+  right: var(--space-12);
+  bottom: var(--space-12);
+  left: var(--space-12);
+  width: fit-content;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-16);
+  border-radius: var(--space-16);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  font-size: var(--size-small);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.caption b {
+  color: var(--accent);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  width: 100%;
+  padding: var(--space-8) var(--space-8) var(--space-12);
+  border: 1px solid var(--muted);
+  border-radius: var(--space-12);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--size-small);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 150ms;
+}
+
+.choice:hover,
+.choice[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.choice[aria-disabled="true"] {
+  cursor: default;
+}
+
+.choice[aria-disabled="true"]:not([aria-pressed="true"]) {
+  border-color: var(--border);
+}
+
+/* Without a second line, the name sits beside the badge. */
+.name:last-child {
+  grid-column: 2;
+  order: 0;
+}
+
+.choice[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--accent) 16%, var(--surface));
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: var(--space-24);
+  height: var(--space-24);
+  border-radius: var(--space-8);
+  background: var(--color);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.name {
+  grid-column: 1 / -1;
+  order: -1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.detail {
+  color: var(--muted);
+}
+
+.bottom {
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: var(--size-small);
+  line-height: 1.3;
+}
+
+.note {
+  flex: 1 1 100%;
+}
+
+.total {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.action {
+  flex: none;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-24);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action[aria-disabled="true"] {
+  background: var(--border);
+  color: var(--muted);
+  cursor: default;
+}
+
+.action:not([aria-disabled="true"]):hover {
+  background: var(--text);
+}
+
+@container (min-width: 540px) {
+  .choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .choice {
+    row-gap: 0;
+  }
+
+  .badge {
+    grid-row: span 2;
+    width: var(--space-32);
+    height: var(--space-32);
+  }
+
+  .name {
+    grid-column: auto;
+    order: 0;
+  }
+
+  .name:last-child {
+    grid-row: span 2;
+  }
+
+  .note {
+    flex-basis: 0;
+  }
+}
+
+/* The card sets the height here, so the track takes what is left. */
+@media (min-width: 768px) {
+  .scene {
+    min-height: 0;
+  }
+}

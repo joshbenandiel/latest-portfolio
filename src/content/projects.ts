@@ -7,6 +7,14 @@ export enum Panel {
   Teal = "teal",
 }
 
+/** A small game or tool made for this site. It opens in place of the project's picture. */
+export enum Demo {
+  DrinkStore = "drinkStore",
+  VoiceRoom = "voiceRoom",
+  HorseRace = "horseRace",
+  HomeFinder = "homeFinder",
+}
+
 export type Project = {
   /** The kind of product, not the client's name. */
   title: string;
@@ -19,6 +27,7 @@ export type Project = {
   cover: string;
   coverAlt: string;
   panel: Panel;
+  demo: Demo;
 };
 
 export const projects: Project[] = [
@@ -40,6 +49,7 @@ export const projects: Project[] = [
     cover: ART.store,
     coverAlt: "Illustration of a drinks store on a website, with a shopping cart on a phone",
     panel: Panel.Violet,
+    demo: Demo.DrinkStore,
   },
   {
     title: "Live social app",
@@ -60,6 +70,7 @@ export const projects: Project[] = [
     cover: ART.social,
     coverAlt: "Illustration of a live video room on a website, with a voice room on a phone",
     panel: Panel.Blue,
+    demo: Demo.VoiceRoom,
   },
   {
     title: "Betting games",
@@ -78,6 +89,7 @@ export const projects: Project[] = [
     cover: ART.games,
     coverAlt: "Illustration of a live horse race on a website, with a tennis prediction game on a phone",
     panel: Panel.Teal,
+    demo: Demo.HorseRace,
   },
   {
     title: "Property listings",
@@ -98,5 +110,6 @@ export const projects: Project[] = [
     cover: ART.property,
     coverAlt: "Illustration of property listings and a map on a website, with one home on a phone",
     panel: Panel.Violet,
+    demo: Demo.HomeFinder,
   },
 ];

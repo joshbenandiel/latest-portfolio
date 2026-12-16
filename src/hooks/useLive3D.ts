@@ -2,7 +2,7 @@ import { type RefObject, useEffect, useState } from "react";
 import { MEDIA } from "@/constants/media";
 import { useMediaQuery } from "./useMediaQuery";
 
-function supportsWebGL() {
+export function supportsWebGL() {
   const context = document.createElement("canvas").getContext("webgl2");
   context?.getExtension("WEBGL_lose_context")?.loseContext();
   return context !== null;

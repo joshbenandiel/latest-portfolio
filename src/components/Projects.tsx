@@ -1,12 +1,12 @@
 "use client";
 
-import { type CSSProperties, useRef } from "react";
+import { type CSSProperties, useCallback, useRef, useState } from "react";
 import { SECTION_ID } from "@/constants/routes";
 import { WORK } from "@/constants/text";
 import { BlueprintPart } from "@/constants/blueprint";
 import { type Project, projects } from "@/content/projects";
 import { coveredByNext, useScrollProgress } from "@/hooks/useScrollProgress";
-import { Cover } from "./Cover";
+import { Playable } from "./Playable";
 import styles from "./Projects.module.css";
 import { BlueprintTag } from "./BlueprintTag";
 
@@ -29,7 +29,10 @@ export function Projects() {
 /** Cards stick to the top of the screen, and each one slides over the last. */
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const card = useRef<HTMLLIElement>(null);
-  useScrollProgress(card, coveredByNext);
+  // The edge of a covered card stays in view, so it never reaches exactly 1.
+  const [covered, setCovered] = useState(false);
+  const onProgress = useCallback((progress: number) => setCovered(progress > 0.95), []);
+  useScrollProgress(card, coveredByNext, onProgress);
 
   return (
     <li ref={card} className={styles.item} style={{ "--index": index } as CSSProperties}>
@@ -53,7 +56,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
           </dl>
         </div>
-        <Cover project={project} />
+        <Playable project={project} covered={covered} />
       </article>
     </li>
   );
