@@ -10,7 +10,7 @@
 | Content | Files in `src/content`, currently typed TypeScript | Versioned with the code and checked at build time | Hosted CMS: an extra service for one author |
 | Character | One WebGL 2 shader, no library | Animates the finished illustration, smooth and light enough for phones | Live2D or Spine: richer movement, but the artwork must be cut into layers, and both need a license |
 | 3D objects | Three.js, React Three Fiber and Drei | Real-time 3D written as React components | Spline: less code, but heavier and less control |
-| Hosting | Cloudflare Pages | Static hosting with preview deployments | Vercel and Netlify: equally workable |
+| Hosting | Cloudflare Workers static assets, set up in `wrangler.jsonc` | Static hosting with preview deployments, and no server code | Vercel and Netlify: equally workable |
 | Package manager | npm | Comes with Node.js | pnpm: no real benefit here |
 
 Use the current stable versions when the project is created, and commit the lockfile.

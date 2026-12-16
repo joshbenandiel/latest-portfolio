@@ -1,0 +1,10 @@
+{
+  // Cloudflare serves the static files that `npm run build` writes to out/.
+  // Without this file it tries to run the site as a Next.js server, which fails.
+  "name": "latest-portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
