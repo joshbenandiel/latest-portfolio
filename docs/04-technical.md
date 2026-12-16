@@ -76,7 +76,7 @@ The type is in `src/content/projects.ts`. The build fails if a field is missing.
 Static export has no image optimizer, so images must be resized and compressed before they are added.
 ## Scroll effects
 
-`useScrollProgress` writes a number from 0 to 1 to the `--progress` CSS variable, and the styles do the rest. No animation library is used. In the project screens, `Projects.module.css` turns that one number into `--apart` (the app is coming together) and `--lift` (its pieces rise), and `Cover.module.css` moves the layers with them. Styles must look finished when `--progress` is missing, because reduced-motion visitors never get it.
+`useScrollProgress` writes a number from 0 to 1 to the `--progress` CSS variable, and the styles do the rest. The number glides after the scroll position, because a mouse wheel scrolls in steps. One shared loop reads every position before it writes, and stops when nothing moves. No animation library is used. In the project screens, `Projects.module.css` turns that one number into `--apart` (the app is coming together) and `--lift` (its pieces rise), and `Cover.module.css` moves the layers with them. Styles must look finished when `--progress` is missing, because reduced-motion visitors never get it.
 
 Animation that runs by itself must be off with reduced motion, and 3D scenes must stop drawing when scrolled out of view. Scenes must never create shapes or redraw textures while running: only move, turn and scale what exists. The character follows the same rule: its pictures are loaded once and only numbers change per frame. CSS animations are turned off for reduced motion in `global.css`.
 
