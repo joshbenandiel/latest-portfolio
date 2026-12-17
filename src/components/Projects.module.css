@@ -24,15 +24,57 @@
 }
 
 /*
+ * Declared as numbers, so each is worked out once per scene and not again in every part that uses it.
+ * Only --apart and --lift reach the parts inside. The rest must be asked for with `inherit`, so a project
+ * that is sinking under the next one only updates its card.
+ */
+/* Has no initial value, so it can be missing. */
+@property --own-progress {
+  inherits: false;
+  syntax: "*";
+}
+
+@property --moved {
+  inherits: false;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+@property --missing {
+  inherits: false;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+@property --apart {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+@property --lift {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+@property --under {
+  inherits: false;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+/*
  * --travel is how many screens a scene takes to scroll through: one to arrive, then a pause,
- * then one to be covered. --moved counts them. Without --progress it stops in the pause.
+ * then one to be covered. --moved counts them. Without --own-progress it stops in the pause.
  */
 .scene {
   --travel: 1.4;
-  --moved: calc(var(--progress, 1.36 / var(--travel)) * var(--travel));
+  --moved: calc(var(--own-progress, 1.36 / var(--travel)) * var(--travel));
   --missing: calc(1 - clamp(0, var(--moved), 1));
   --apart: calc(var(--missing) * var(--missing));
   --lift: max(var(--apart), clamp(0, (var(--moved) - 1) / 0.6, 1));
+  --under: clamp(0, var(--moved) - 1.6, 1);
   --side: 1;
 
   padding-bottom: var(--space-16);
@@ -182,6 +224,11 @@
   }
 }
 
+/* Boxes are for text. One around a whole scene lies behind the moving cards and is painted again in every frame. */
+:root[data-blueprint] li.scene {
+  outline: none;
+}
+
 /* An empty drawing sheet, which still hides the scene below it. */
 :root[data-blueprint] .card {
   background: var(--surface);
@@ -216,7 +263,8 @@
 
   /* Rises like a page being lifted, then sinks back under the next one. */
   .card {
-    --under: clamp(0, var(--moved) - 1.6, 1);
+    --missing: inherit;
+    --under: inherit;
 
     position: sticky;
     top: 0;
@@ -226,13 +274,23 @@
     transform-origin: 50% 100%;
   }
 
+  /* Keeps the moving parts as finished pictures on the graphics card. Otherwise they are painted again in every frame. */
+  .card,
+  .intro,
+  .facts {
+    will-change: transform;
+  }
+
   .card::after {
+    --under: inherit;
+
     position: absolute;
     z-index: 4;
     inset: 0;
     background: var(--bg);
     content: "";
     opacity: calc(var(--under) * 0.7);
+    will-change: opacity;
     pointer-events: none;
   }
 

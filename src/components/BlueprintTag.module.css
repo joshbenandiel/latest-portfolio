@@ -29,32 +29,6 @@
   pointer-events: auto;
 }
 
-/* Asks to be opened, until the visitor has opened one. Only fades and grows, which is cheap to draw. */
-@media (prefers-reduced-motion: no-preference) {
-  .label[data-new="true"]::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: var(--accent);
-    content: "";
-    opacity: 0;
-    animation: ask 1.6s ease-out 6;
-  }
-}
-
-@keyframes ask {
-  from {
-    opacity: 0.6;
-    transform: none;
-  }
-
-  70%,
-  to {
-    opacity: 0;
-    transform: scale(1.12, 1.7);
-  }
-}
-
 /* A larger area to tap */
 .label::after {
   position: absolute;

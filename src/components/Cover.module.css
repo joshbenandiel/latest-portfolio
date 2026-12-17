@@ -188,6 +188,16 @@
   }
 }
 
+/* Not painted again while they move, like the card in Projects.module.css. */
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .stage::before,
+  .set,
+  .window,
+  .layer {
+    will-change: transform;
+  }
+}
+
 :root[data-blueprint] .stage::before {
   border: 1px solid var(--border);
   background: none;

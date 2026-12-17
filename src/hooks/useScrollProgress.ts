@@ -4,8 +4,19 @@ import { useMediaQuery } from "./useMediaQuery";
 
 type Measure = (element: HTMLElement) => number;
 
+/** The CSS variables that the number can be written to. */
+export const PROGRESS = {
+  /** Reaches everything inside the element. */
+  shared: "--progress",
+  /** Stays on the element, which is faster where there is a lot inside. Declared in Projects.module.css. */
+  own: "--own-progress",
+} as const;
+
+type Property = (typeof PROGRESS)[keyof typeof PROGRESS];
+
 type Tracker = {
   element: HTMLElement;
+  property: Property;
   measure: Measure;
   onChange?: (progress: number) => void;
   /** The value on screen, which follows the scroll position. */
@@ -21,7 +32,7 @@ let last = 0;
 
 const target = ({ element, measure }: Tracker) => Math.min(1, Math.max(0, measure(element)));
 
-const write = ({ element, progress }: Tracker) => element.style.setProperty("--progress", progress.toFixed(4));
+const write = ({ element, property, progress }: Tracker) => element.style.setProperty(property, progress.toFixed(4));
 
 /**
  * Moves every value toward the scroll position. A mouse wheel scrolls in steps, so
@@ -73,7 +84,7 @@ function untrack(tracker: Tracker) {
 
 /**
  * Tracks how far an element has scrolled, from 0 to 1, and writes it to the
- * --progress CSS variable. The value glides after the scroll position. Visitors
+ * --progress CSS variable, or the one in `property`. The value glides after the scroll position. Visitors
  * who prefer reduced motion never get the variable, so styles must look finished
  * without it.
  *
@@ -84,6 +95,7 @@ export function useScrollProgress(
   ref: RefObject<HTMLElement | null>,
   measure: Measure,
   onChange?: (progress: number) => void,
+  property: Property = PROGRESS.shared,
 ) {
   const reducedMotion = useMediaQuery(MEDIA.reducedMotion);
 
@@ -91,16 +103,16 @@ export function useScrollProgress(
     const element = ref.current;
     if (!element || reducedMotion) return;
 
-    const tracker: Tracker = { element, measure, onChange, progress: 0 };
+    const tracker: Tracker = { element, property, measure, onChange, progress: 0 };
     tracker.progress = target(tracker);
     write(tracker);
     onChange?.(tracker.progress);
     track(tracker);
     return () => {
       untrack(tracker);
-      element.style.removeProperty("--progress");
+      element.style.removeProperty(property);
     };
-  }, [ref, measure, onChange, reducedMotion]);
+  }, [ref, measure, onChange, property, reducedMotion]);
 }
 
 /**

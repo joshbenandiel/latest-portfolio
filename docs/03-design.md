@@ -125,7 +125,7 @@ A button on each project picture swaps the picture for a small demo. The cross b
 
 - The switch turns the finished page into a blueprint: a grid, outlined titles, thin boxes around text, and pictures, 3D objects and the character drawn as lines. A line of light sweeps down the screen while it changes. With reduced motion, or in browsers without view transitions, it changes at once.
 - Each main part gets a label with its component name and real size. Picking a label opens a panel with a short explanation, the tools, the measurements and a few lines of its code, with a link to the file on GitHub.
-- A hint says how to open a tag, and the tags pulse softly, until the visitor opens one.
+- A hint says how to open a tag, until the visitor opens one. The tags do not move, because that slowed down scrolling.
 - The panel closes with its button, with Escape, or when its part scrolls out of view.
 - Everything on the page keeps working in this mode. It is off again after a reload.
 

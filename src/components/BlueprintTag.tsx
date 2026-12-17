@@ -17,7 +17,7 @@ function Frame({ part, className = "" }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLButtonElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const { inspected, explored } = useBlueprint();
+  const { inspected } = useBlueprint();
 
   useEffect(() => {
     if (!frame.current) return;
@@ -40,7 +40,7 @@ function Frame({ part, className = "" }: Props) {
       className={`${styles.frame} ${className}`}
       data-inspected={inspected !== undefined && inspected.element === frame.current?.parentElement}
     >
-      <button ref={label} type="button" className={styles.label} data-new={!explored} onClick={open}>
+      <button ref={label} type="button" className={styles.label} onClick={open}>
         {part} <span>{BLUEPRINT.size(size.width, size.height)}</span>
       </button>
     </div>

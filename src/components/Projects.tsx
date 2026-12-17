@@ -5,7 +5,7 @@ import { BlueprintPart } from "@/constants/blueprint";
 import { SECTION_ID } from "@/constants/routes";
 import { WORK } from "@/constants/text";
 import { type Project, projects } from "@/content/projects";
-import { throughScreen, useScrollProgress } from "@/hooks/useScrollProgress";
+import { PROGRESS, throughScreen, useScrollProgress } from "@/hooks/useScrollProgress";
 import { BlueprintTag } from "./BlueprintTag";
 import { Playable } from "./Playable";
 import { ProjectDock } from "./ProjectDock";
@@ -33,7 +33,7 @@ function ProjectScene({ project, first }: { project: Project; first: boolean }) 
     const next = scene.current?.nextElementSibling;
     setCovered(!!next && next.getBoundingClientRect().top < window.innerHeight * 0.05);
   }, []);
-  useScrollProgress(scene, throughScreen, onProgress);
+  useScrollProgress(scene, throughScreen, onProgress, PROGRESS.own);
 
   /** Tabbing back to a scene that is under the next one brings it back into view. */
   const reveal = ({ target }: FocusEvent) => {
