@@ -1,49 +1,101 @@
-/* Within reach of the thumb on phones, where the header is full. */
+/*
+ * A dark glass circle with only an icon. Its name is for screen readers, and shows as a tooltip.
+ * A thin arc of light in the brand gradient travels around its edge, so it is noticed without words.
+ * Within reach of the thumb on phones, where the header is full.
+ */
 .switch {
   position: fixed;
   z-index: 16;
   right: var(--page-margin);
   bottom: var(--space-16);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-height: var(--touch-target);
-  padding: 0 var(--space-16);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--bg);
-  color: var(--accent);
-  font: inherit;
-  font-size: var(--size-small);
-  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    background-color 150ms,
-    color 150ms;
+    box-shadow 200ms,
+    color 200ms,
+    scale 200ms;
 }
 
-.switch:hover,
+/* The arc of light. Only turned, so the browser never paints it again. */
+.switch::before {
+  position: absolute;
+  z-index: -2;
+  inset: -25%;
+  background: conic-gradient(
+    in oklab,
+    var(--border) 0deg 150deg,
+    var(--clay-teal) 230deg,
+    var(--clay-blue) 290deg,
+    var(--clay-violet) 340deg,
+    var(--border) 360deg
+  );
+  content: "";
+  animation: orbit 4s linear infinite;
+}
+
+/* The glass inside the edge */
+.switch::after {
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: inherit;
+  background: var(--bg);
+  content: "";
+  transition: opacity 200ms;
+}
+
+.switch:is(:hover, :focus-visible) {
+  box-shadow: 0 0 var(--space-24) color-mix(in oklab, var(--clay-teal) 40%, transparent);
+  color: var(--accent);
+  scale: 1.06;
+}
+
+/* On, it is drawn like the rest of the blueprint: a still ring of the accent color, which shows in the gap around the glass. */
 .switch[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--bg);
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    0 0 var(--space-16) color-mix(in oklab, var(--accent) 30%, transparent);
+  color: var(--accent);
 }
 
-/* A scanner: four corners around a line */
-.icon {
-  --ink: linear-gradient(currentcolor, currentcolor) no-repeat;
+.switch::before {
+  transition: opacity 200ms;
+}
 
-  width: var(--space-16);
-  height: var(--space-16);
-  background:
-    var(--ink) 0 0 / 5px 2px,
-    var(--ink) 0 0 / 2px 5px,
-    var(--ink) 100% 0 / 5px 2px,
-    var(--ink) 100% 0 / 2px 5px,
-    var(--ink) 0 100% / 5px 2px,
-    var(--ink) 0 100% / 2px 5px,
-    var(--ink) 100% 100% / 5px 2px,
-    var(--ink) 100% 100% / 2px 5px,
-    var(--ink) 50% 50% / 100% 2px;
+.switch[aria-pressed="true"]::before {
+  opacity: 0;
+}
+
+@keyframes orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.icon {
+  width: var(--space-24);
+  height: var(--space-24);
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch:is(:hover, :focus-visible) {
+    scale: none;
+  }
 }
 
 /* The line of light, which only exists while the page is switching. See styles/blueprint.css. */
@@ -64,7 +116,9 @@
 }
 
 @media (min-width: 768px) {
+  /* Still positioned, for the arc inside */
   .switch {
-    position: static;
+    position: relative;
+    inset: auto;
   }
 }

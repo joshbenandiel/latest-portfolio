@@ -20,13 +20,16 @@
 .hint {
   position: fixed;
   z-index: 15;
-  bottom: var(--space-12);
+  /* Beside the switch on phones, the same height and in line with it */
+  bottom: var(--space-16);
   left: var(--page-margin);
-  /* Leaves room for the switch beside it */
-  max-width: calc(100vw - 2 * var(--page-margin) - 130px);
-  padding: var(--space-4) var(--space-12);
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 2 * var(--page-margin) - var(--touch-target) - var(--space-12));
+  min-height: var(--touch-target);
+  padding: var(--space-4) var(--space-16);
   border: 1px solid var(--accent);
-  border-radius: var(--space-16);
+  border-radius: var(--radius);
   background: var(--bg);
   font-size: var(--size-small);
   line-height: 1.3;

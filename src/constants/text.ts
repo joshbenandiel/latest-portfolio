@@ -52,8 +52,8 @@ export const SPEECH = {
 /** Blueprint mode. The keys of `parts` are the values of BlueprintPart. */
 export const BLUEPRINT = {
   switch: "Blueprint",
-  hintMouse: "Click a blue tag to see how it’s made",
-  hintTouch: "Tap a blue tag to see how it’s made",
+  hintMouse: "Click a tag to see its code",
+  hintTouch: "Tap a tag to see its code",
   close: "Close details",
   tools: "Built with",
   source: "Open the file on GitHub",
